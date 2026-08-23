@@ -1,319 +1,760 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Servicios - Hector Martinez | Consultoría AWS</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Servicios de consultoría AWS con Hector Martinez. Sesiones 1:1, revisiones de arquitectura y asesoría en cloud computing." />
-		<meta name="keywords" content="Consultoría AWS, Cloud Computing, Solutions Architect, Asesoría AWS, Arquitectura Cloud" />
-		<meta name="author" content="Hector Martinez" />
-		<meta name="robots" content="index, follow" />
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios | hmartinez.info</title>
+  <meta name="description" content="Servicios de consultoría técnica con Hector Martinez. Sesiones 1:1, paquetes y mentoría mensual." />
+  <link rel="canonical" href="https://hmartinez.info/servicios/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://hmartinez.info/servicios/" />
-		<meta property="og:title" content="Servicios de Consultoría AWS - Hector Martinez" />
-		<meta property="og:description" content="Sesiones de consultoría 1:1 con un Solutions Architect AWS certificado." />
-		<meta property="og:image" content="https://hmartinez.info/images/pic10.jpg" />
+    :root {
+      --ink: #1a1a1a;
+      --paper: #faf9f7;
+      --accent: #2d5a27;
+      --accent-light: #e8f0e7;
+      --muted: #6b6b6b;
+      --border: #e5e3df;
+    }
 
-		<!-- Canonical URL -->
-		<link rel="canonical" href="https://hmartinez.info/servicios/" />
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
 
-		<!-- Favicon -->
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    /* Header */
+    header {
+      padding: 2rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-		<!-- Google Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
 
-		<!-- CSS -->
-		<link rel="stylesheet" href="../assets/css/minimalista.css" />
-		<link rel="stylesheet" href="assets/css/servicios.css" />
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2rem 2rem 5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
 
-		<!-- MercadoPago SDK -->
-		<script src="https://sdk.mercadopago.com/js/v2"></script>
-	</head>
-	<body>
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
 
-		<!-- Header -->
-		<header class="header-minimal">
-			<div class="container">
-				<div class="header-content">
-					<div class="logo">
-						<a href="/">Hector Mtz</a>
-					</div>
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto;
+    }
 
-					<!-- Navegación Desktop -->
-					<nav class="nav-desktop">
-						<a href="/#home">Inicio</a>
-						<a href="/#about">Sobre Mí</a>
-						<a href="/#experience">Experiencia</a>
-						<a href="/servicios/" class="nav-services active">Servicios</a>
-						<a href="/#contact">Contacto</a>
-					</nav>
+    /* Status Message */
+    .status-message {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      padding: 0 2rem;
+      display: none;
+    }
 
-					<!-- Menu Hamburger Móvil -->
-					<button class="menu-toggle" id="menuToggle">
-						<span></span>
-						<span></span>
-						<span></span>
-					</button>
-				</div>
-			</div>
+    .status-content {
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
 
-			<!-- Navegación Móvil -->
-			<nav class="nav-mobile" id="navMobile">
-				<a href="/#home" onclick="closeMenu()">Inicio</a>
-				<a href="/#about" onclick="closeMenu()">Sobre Mí</a>
-				<a href="/#experience" onclick="closeMenu()">Experiencia</a>
-				<a href="/servicios/" class="nav-services active" onclick="closeMenu()">Servicios</a>
-				<a href="/#contact" onclick="closeMenu()">Contacto</a>
-			</nav>
-		</header>
+    .status-content.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
 
-		<!-- Main Content -->
-		<main class="main-content">
+    .status-content.pending {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
+    }
 
-			<!-- Hero Servicios -->
-			<section class="services-hero">
-				<div class="container">
-					<div class="section-header">
-						<h1>Consultoría AWS</h1>
-						<p>Sesiones personalizadas para optimizar tu infraestructura en la nube</p>
-					</div>
-				</div>
-			</section>
+    .status-content.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
 
-			<!-- Status Message (shown after payment redirect) -->
-			<div id="statusMessage" class="status-message" style="display: none;">
-				<div class="container">
-					<div class="status-content"></div>
-				</div>
-			</div>
+    .status-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
 
-			<!-- Servicios Grid -->
-			<section class="services-section">
-				<div class="container">
-					<div class="services-grid">
+    .status-content p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
 
-						<!-- Servicio 1: Consultoría 1 hora -->
-						<div class="service-card">
-							<div class="service-header">
-								<span class="service-icon">💡</span>
-								<span class="service-badge">Popular</span>
-							</div>
-							<h3>Consultoría Express</h3>
-							<p class="service-description">
-								Sesión de 1 hora para resolver dudas específicas, revisar arquitecturas
-								o recibir orientación sobre servicios AWS.
-							</p>
-							<ul class="service-features">
-								<li>Videollamada 1:1</li>
-								<li>Revisión de arquitectura</li>
-								<li>Recomendaciones personalizadas</li>
-								<li>Grabación de la sesión</li>
-							</ul>
-							<div class="service-price">
-								<span class="price-amount">$1,500</span>
-								<span class="price-currency">MXN</span>
-							</div>
-							<button class="btn-primary btn-pay"
-								data-service="consultoria-express"
-								data-title="Consultoría Express AWS - 1 hora"
-								data-price="1500">
-								Reservar Sesión
-							</button>
-						</div>
+    /* Services Grid */
+    .services {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
 
-						<!-- Servicio 2: Consultoría 2 horas -->
-						<div class="service-card featured">
-							<div class="service-header">
-								<span class="service-icon">🚀</span>
-								<span class="service-badge recommended">Recomendado</span>
-							</div>
-							<h3>Consultoría Profunda</h3>
-							<p class="service-description">
-								Sesión extendida de 2 horas para análisis detallado de arquitectura,
-								optimización de costos o planificación de migración.
-							</p>
-							<ul class="service-features">
-								<li>Videollamada 1:1 extendida</li>
-								<li>Análisis detallado de arquitectura</li>
-								<li>Documento con recomendaciones</li>
-								<li>Seguimiento por email (7 días)</li>
-								<li>Grabación de la sesión</li>
-							</ul>
-							<div class="service-price">
-								<span class="price-amount">$2,500</span>
-								<span class="price-currency">MXN</span>
-							</div>
-							<button class="btn-primary btn-pay"
-								data-service="consultoria-profunda"
-								data-title="Consultoría Profunda AWS - 2 horas"
-								data-price="2500">
-								Reservar Sesión
-							</button>
-						</div>
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
 
-						<!-- Servicio 3: Revisión Well-Architected -->
-						<div class="service-card">
-							<div class="service-header">
-								<span class="service-icon">🏗️</span>
-								<span class="service-badge">Premium</span>
-							</div>
-							<h3>Revisión Well-Architected</h3>
-							<p class="service-description">
-								Evaluación completa de tu arquitectura usando el AWS Well-Architected Framework.
-								Incluye reporte detallado con hallazgos y plan de acción.
-							</p>
-							<ul class="service-features">
-								<li>Sesión de discovery (2 horas)</li>
-								<li>Análisis de los 6 pilares</li>
-								<li>Reporte ejecutivo</li>
-								<li>Plan de remediación priorizado</li>
-								<li>Sesión de revisión de hallazgos</li>
-							</ul>
-							<div class="service-price">
-								<span class="price-amount">$8,000</span>
-								<span class="price-currency">MXN</span>
-							</div>
-							<button class="btn-primary btn-pay"
-								data-service="well-architected"
-								data-title="Revisión Well-Architected Framework"
-								data-price="8000">
-								Solicitar Revisión
-							</button>
-						</div>
+    /* Service Card */
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
 
-					</div>
-				</div>
-			</section>
+    .service-card:hover {
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
 
-			<!-- Proceso -->
-			<section class="process-section">
-				<div class="container">
-					<div class="section-header">
-						<h2>¿Cómo funciona?</h2>
-						<p>Proceso simple y transparente</p>
-					</div>
+    .service-card.featured {
+      border-color: var(--accent);
+      position: relative;
+    }
 
-					<div class="process-grid">
-						<div class="process-step">
-							<span class="step-number">1</span>
-							<h3>Selecciona</h3>
-							<p>Elige el servicio que mejor se adapte a tus necesidades</p>
-						</div>
-						<div class="process-step">
-							<span class="step-number">2</span>
-							<h3>Paga</h3>
-							<p>Elige tu método de pago: Mercado Pago o Stripe</p>
-						</div>
-						<div class="process-step">
-							<span class="step-number">3</span>
-							<h3>Agenda</h3>
-							<p>Recibirás un email para coordinar fecha y hora</p>
-						</div>
-						<div class="process-step">
-							<span class="step-number">4</span>
-							<h3>Conecta</h3>
-							<p>Nos reunimos y trabajamos en tu proyecto</p>
-						</div>
-					</div>
-				</div>
-			</section>
+    .service-card.featured::before {
+      content: 'Mas popular';
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+    }
 
-			<!-- FAQ -->
-			<section class="faq-section">
-				<div class="container">
-					<div class="section-header">
-						<h2>Preguntas Frecuentes</h2>
-					</div>
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
 
-					<div class="faq-grid">
-						<div class="faq-item">
-							<h3>¿Qué métodos de pago aceptan?</h3>
-							<p>Aceptamos Mercado Pago (tarjetas, transferencias, efectivo en OXXO) y Stripe (tarjetas internacionales Visa, Mastercard, Amex).</p>
-						</div>
-						<div class="faq-item">
-							<h3>¿Cuánto tiempo después del pago puedo agendar?</h3>
-							<p>Recibirás un email de confirmación inmediatamente después del pago con las instrucciones para agendar tu sesión.</p>
-						</div>
-						<div class="faq-item">
-							<h3>¿Qué pasa si necesito reprogramar?</h3>
-							<p>Puedes reprogramar tu sesión hasta 24 horas antes sin costo adicional.</p>
-						</div>
-						<div class="faq-item">
-							<h3>¿Ofrecen factura?</h3>
-							<p>Sí, emitimos factura fiscal (CFDI) para todos los servicios. Solo solicítala al momento de agendar.</p>
-						</div>
-					</div>
-				</div>
-			</section>
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+    }
 
-			<!-- CTA -->
-			<section class="cta-section">
-				<div class="container">
-					<div class="cta-content">
-						<h2>¿Tienes un proyecto específico?</h2>
-						<p>Contáctame directamente para cotizaciones personalizadas o proyectos de mayor alcance.</p>
-						<a href="mailto:hector@hmartinez.info" class="btn-secondary">Contactar</a>
-					</div>
-				</div>
-			</section>
+    .service-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
 
-		</main>
+    .service-description {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
 
-		<!-- Footer -->
-		<footer class="footer-minimal">
-			<div class="container">
-				<div class="footer-content">
-					<p>&copy; 2025 Hector Martinez. Todos los derechos reservados.</p>
-					<div class="social-links">
-						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank">💼</a>
-						<a href="https://www.instagram.com/hmartinez.info/" target="_blank">📷</a>
-						<a href="https://builder.aws.com/community/@hectormtz" target="_blank">🏗️</a>
-					</div>
-				</div>
-			</div>
-		</footer>
+    .service-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
 
-		<!-- Payment Method Modal -->
-		<div id="paymentModal" class="payment-modal" style="display: none;">
-			<div class="modal-overlay"></div>
-			<div class="modal-content">
-				<button class="modal-close" id="modalClose">&times;</button>
-				<h3>Selecciona método de pago</h3>
-				<p class="modal-service-name" id="modalServiceName"></p>
-				<p class="modal-service-price" id="modalServicePrice"></p>
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.375rem 0;
+    }
 
-				<div class="payment-options">
-					<button class="payment-option" data-method="mercadopago">
-						<span class="payment-icon">💳</span>
-						<span class="payment-name">Mercado Pago</span>
-						<span class="payment-desc">Tarjetas, transferencias, efectivo</span>
-					</button>
+    .service-features li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
 
-					<button class="payment-option" data-method="stripe">
-						<span class="payment-icon">💎</span>
-						<span class="payment-name">Stripe</span>
-						<span class="payment-desc">Tarjetas internacionales</span>
-					</button>
-				</div>
-			</div>
-		</div>
+    .service-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
 
-		<!-- Loading Overlay -->
-		<div id="loadingOverlay" class="loading-overlay" style="display: none;">
-			<div class="loading-content">
-				<div class="spinner"></div>
-				<p>Procesando pago...</p>
-			</div>
-		</div>
+    .price-amount {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-		<!-- Scripts -->
-		<script src="../assets/js/minimalista.js"></script>
-		<script src="assets/js/payment.js"></script>
+    .price-currency {
+      font-size: 1rem;
+      color: var(--muted);
+    }
 
-	</body>
+    .service-btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: white;
+      background: var(--ink);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .service-btn:hover {
+      background: #333;
+    }
+
+    .service-btn:active {
+      transform: scale(0.98);
+    }
+
+    .service-card.featured .service-btn {
+      background: var(--accent);
+    }
+
+    .service-card.featured .service-btn:hover {
+      background: #234a1f;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .modal-price-amount {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .modal-price-currency {
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .payment-option:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .payment-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .payment-info {
+      flex-grow: 1;
+    }
+
+    .payment-name {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .payment-desc {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .secure-note svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.95);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">hmartinez.info</a>
+  </header>
+
+  <section class="hero">
+    <h1>Servicios de consultoria</h1>
+    <p>Sesiones personalizadas para ayudarte a resolver tus dudas tecnicas y llevar tu proyecto al siguiente nivel.</p>
+  </section>
+
+  <!-- Status Message -->
+  <div class="status-message" id="statusMessage">
+    <div class="status-content"></div>
+  </div>
+
+  <section class="services">
+    <div class="services-grid">
+
+      <!-- SERVICIO 1: Consulta por hora -->
+      <div class="service-card" data-title="Consulta por Hora" data-price="1500">
+        <div class="service-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h3 class="service-title">Consulta por Hora</h3>
+        <p class="service-description">Sesion flexible para resolver dudas tecnicas, revisar codigo o planificar tu proyecto.</p>
+        <ul class="service-features">
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Videollamada 1:1
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Agenda flexible
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Sin compromiso
+          </li>
+        </ul>
+        <div class="service-price">
+          <span class="price-amount">$1,500</span>
+          <span class="price-currency">MXN/hora</span>
+        </div>
+        <button class="service-btn">Agendar</button>
+      </div>
+
+      <!-- SERVICIO 2: Paquete 10 horas (DESTACADO) -->
+      <div class="service-card featured" data-title="Paquete 10 Horas" data-price="7500">
+        <div class="service-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+        </div>
+        <h3 class="service-title">Paquete 10 Horas</h3>
+        <p class="service-description">Bloque de consultoria con 50% de descuento. Ideal para proyectos que requieren acompanamiento continuo.</p>
+        <ul class="service-features">
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            10 horas de consultoria
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Valido por 3 meses
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            50% de ahorro
+          </li>
+        </ul>
+        <div class="service-price">
+          <span class="price-amount">$7,500</span>
+          <span class="price-currency">MXN</span>
+        </div>
+        <button class="service-btn">Comprar paquete</button>
+      </div>
+
+      <!-- SERVICIO 3: Mentoria mensual -->
+      <div class="service-card" data-title="Mentoria Mensual" data-price="15000">
+        <div class="service-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </div>
+        <h3 class="service-title">Mentoria Mensual</h3>
+        <p class="service-description">Acompanamiento completo con sesiones semanales y soporte tecnico para acelerar tu crecimiento.</p>
+        <ul class="service-features">
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            4 sesiones de 1 hora
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            10 horas de apoyo tecnico
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Revision de codigo
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Soporte por chat
+          </li>
+        </ul>
+        <div class="service-price">
+          <span class="price-amount">$15,000</span>
+          <span class="price-currency">MXN</span>
+        </div>
+        <button class="service-btn">Comenzar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Pagos seguros con Mercado Pago y Stripe &middot; <a href="mailto:hector@hmartinez.info">hector@hmartinez.info</a></p>
+  </footer>
+
+  <!-- Modal de pago -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Servicio</h2>
+        <div class="modal-price">
+          <span class="modal-price-amount" id="modalPrice">$0</span>
+          <span class="modal-price-currency">MXN</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Selecciona tu metodo de pago</p>
+
+        <div class="payment-options">
+          <button class="payment-option" data-method="mercadopago">
+            <span class="payment-icon">💳</span>
+            <div class="payment-info">
+              <span class="payment-name">Mercado Pago</span>
+              <span class="payment-desc">Tarjetas, transferencias, efectivo (OXXO)</span>
+            </div>
+          </button>
+
+          <button class="payment-option" data-method="stripe">
+            <span class="payment-icon">💎</span>
+            <div class="payment-info">
+              <span class="payment-name">Stripe</span>
+              <span class="payment-desc">Tarjetas internacionales (Visa, Mastercard, Amex)</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="secure-note">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          Pago seguro y encriptado
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const CONFIG = {
+        apiUrl: 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev'
+      };
+
+      let selectedService = null;
+
+      const modal = document.getElementById('paymentModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalPrice = document.getElementById('modalPrice');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const statusMessage = document.getElementById('statusMessage');
+
+      // Format price
+      function formatPrice(price) {
+        return '$' + price.toLocaleString('es-MX');
+      }
+
+      // Check payment status from URL
+      function checkPaymentStatus() {
+        const params = new URLSearchParams(window.location.search);
+        const status = params.get('status');
+
+        if (!status) return;
+
+        let statusClass, title, message;
+
+        switch (status) {
+          case 'success':
+          case 'approved':
+            statusClass = 'success';
+            title = 'Pago exitoso!';
+            message = 'Tu pago ha sido procesado. Recibiras un email con los detalles para agendar.';
+            break;
+          case 'pending':
+          case 'in_process':
+            statusClass = 'pending';
+            title = 'Pago pendiente';
+            message = 'Tu pago esta siendo procesado. Te notificaremos cuando se complete.';
+            break;
+          default:
+            statusClass = 'error';
+            title = 'Pago no completado';
+            message = 'Hubo un problema con tu pago. Por favor intenta de nuevo.';
+        }
+
+        const content = statusMessage.querySelector('.status-content');
+        content.className = 'status-content ' + statusClass;
+        content.textContent = '';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = title;
+        const p = document.createElement('p');
+        p.textContent = message;
+
+        content.appendChild(h3);
+        content.appendChild(p);
+        statusMessage.style.display = 'block';
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      // Open modal
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.querySelector('.service-btn').addEventListener('click', () => {
+          selectedService = {
+            title: card.dataset.title,
+            price: parseInt(card.dataset.price, 10)
+          };
+
+          modalTitle.textContent = selectedService.title;
+          modalPrice.textContent = formatPrice(selectedService.price);
+          modal.classList.add('active');
+        });
+      });
+
+      // Close modal
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') modal.classList.remove('active');
+      });
+
+      // Payment method selection
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.addEventListener('click', async () => {
+          const method = option.dataset.method;
+
+          modal.classList.remove('active');
+          loadingOverlay.classList.add('active');
+
+          try {
+            if (method === 'mercadopago') {
+              await payWithMercadoPago();
+            } else {
+              await payWithStripe();
+            }
+          } catch (error) {
+            console.error('Payment error:', error);
+            loadingOverlay.classList.remove('active');
+            alert('Error al procesar el pago. Por favor intenta de nuevo.');
+          }
+        });
+      });
+
+      async function payWithMercadoPago() {
+        const response = await fetch(CONFIG.apiUrl + '/preference', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: selectedService.title,
+            price: selectedService.price
+          })
+        });
+
+        const data = await response.json();
+        if (data.init_point) {
+          window.location.href = data.init_point;
+        } else {
+          throw new Error('No checkout URL');
+        }
+      }
+
+      async function payWithStripe() {
+        const response = await fetch(CONFIG.apiUrl + '/stripe/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: selectedService.title,
+            price: selectedService.price
+          })
+        });
+
+        const data = await response.json();
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          throw new Error('No checkout URL');
+        }
+      }
+
+      // Init
+      checkPaymentStatus();
+    })();
+  </script>
+</body>
 </html>
