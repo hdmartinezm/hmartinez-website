@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama Interactivo AWS - hmartinez.info</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff9500;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .diagram-container {
+            position: relative;
+            width: 100%;
+            height: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .aws-service {
+            position: absolute;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(5px);
+        }
+
+        .aws-service:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 149, 0, 0.3);
+            border-color: #ff9500;
+        }
+
+        .aws-service h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .aws-service p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Servicios específicos */
+        .user {
+            top: 50px;
+            left: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 120px;
+            height: 80px;
+        }
+
+        .route53 {
+            top: 50px;
+            left: 250px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            width: 140px;
+            height: 80px;
+        }
+
+        .cloudfront {
+            top: 200px;
+            left: 200px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            width: 160px;
+            height: 100px;
+        }
+
+        .acm {
+            top: 50px;
+            left: 450px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            width: 120px;
+            height: 80px;
+        }
+
+        .s3 {
+            top: 400px;
+            left: 150px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            width: 140px;
+            height: 100px;
+        }
+
+        .cloudwatch {
+            top: 350px;
+            left: 450px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            width: 130px;
+            height: 80px;
+        }
+
+        .lambda {
+            top: 200px;
+            left: 500px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            width: 120px;
+            height: 80px;
+        }
+
+        /* Líneas de conexión */
+        .connection-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, #ff9500, #ffb347);
+            border-radius: 2px;
+            opacity: 0;
+            animation: pulse 2s infinite;
+        }
+
+        .line1 { top: 90px; left: 170px; width: 80px; }
+        .line2 { top: 90px; left: 390px; width: 60px; }
+        .line3 { top: 130px; left: 315px; width: 3px; height: 70px; background: linear-gradient(180deg, #ff9500, #ffb347); }
+        .line4 { top: 300px; left: 280px; width: 3px; height: 100px; background: linear-gradient(180deg, #ff9500, #ffb347); }
+        .line5 { top: 450px; left: 290px; width: 160px; }
+        .line6 { top: 280px; left: 360px; width: 140px; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff9500, #ffb347);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 149, 0, 0.4);
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .info-panel.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .info-panel h3 {
+            color: #ff9500;
+            margin-bottom: 10px;
+        }
+
+        .info-panel ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-panel li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-panel li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ff9500;
+        }
+
+        .flow-animation {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff9500;
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px #ff9500;
+        }
+
+        @keyframes flowAnimation {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .legend h4 {
+            color: #ff9500;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 3px;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Arquitectura AWS - hmartinez.info</h1>
+            <p>Diagrama Interactivo del Flujo de Datos</p>
+        </div>
+
+        <div class="diagram-container">
+            <!-- Servicios AWS -->
+            <div class="aws-service user" data-service="user">
+                <h3>👤 Usuario</h3>
+                <p>Visitante Web</p>
+            </div>
+
+            <div class="aws-service route53" data-service="route53">
+                <h3>🌐 Route53</h3>
+                <p>DNS Management</p>
+            </div>
+
+            <div class="aws-service acm" data-service="acm">
+                <h3>🔒 ACM</h3>
+                <p>SSL Certificate</p>
+            </div>
+
+            <div class="aws-service cloudfront" data-service="cloudfront">
+                <h3>⚡ CloudFront</h3>
+                <p>CDN Global</p>
+            </div>
+
+            <div class="aws-service s3" data-service="s3">
+                <h3>🪣 S3 Bucket</h3>
+                <p>hmartinez.info</p>
+            </div>
+
+            <div class="aws-service cloudwatch" data-service="cloudwatch">
+                <h3>📊 CloudWatch</h3>
+                <p>Monitoring</p>
+            </div>
+
+            <div class="aws-service lambda" data-service="lambda">
+                <h3>⚡ Lambda</h3>
+                <p>Edge Functions</p>
+            </div>
+
+            <!-- Líneas de conexión -->
+            <div class="connection-line line1"></div>
+            <div class="connection-line line2"></div>
+            <div class="connection-line line3"></div>
+            <div class="connection-line line4"></div>
+            <div class="connection-line line5"></div>
+            <div class="connection-line line6"></div>
+
+            <!-- Panel de información -->
+            <div class="info-panel" id="infoPanel">
+                <h3 id="serviceTitle">Selecciona un servicio</h3>
+                <div id="serviceDetails">
+                    <p>Haz clic en cualquier servicio para ver sus detalles y función en la arquitectura.</p>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="controls">
+                <button class="control-btn" onclick="startAnimation()">▶️ Iniciar Flujo</button>
+                <button class="control-btn" onclick="pauseAnimation()">⏸️ Pausar</button>
+                <button class="control-btn" onclick="resetAnimation()">🔄 Reiniciar</button>
+                <button class="control-btn" onclick="toggleInfo()">ℹ️ Info</button>
+            </div>
+
+            <!-- Leyenda -->
+            <div class="legend">
+                <h4>Leyenda</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #ff9500, #ffb347);"></div>
+                    <span>Flujo de datos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #667eea;"></div>
+                    <span>Usuario/Cliente</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4facfe;"></div>
+                    <span>Servicios AWS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const serviceData = {
+            user: {
+                title: "👤 Usuario Final",
+                details: [
+                    "Accede a hmartinez.info desde cualquier navegador",
+                    "Solicitud inicial a través de DNS",
+                    "Recibe contenido optimizado y seguro",
+                    "Experiencia rápida gracias al CDN"
+                ]
+            },
+            route53: {
+                title: "🌐 Amazon Route53",
+                details: [
+                    "Servicio de DNS altamente disponible",
+                    "Resuelve hmartinez.info a CloudFront",
+                    "Configuración de registros A (Alias)",
+                    "Redirección automática www → apex"
+                ]
+            },
+            acm: {
+                title: "🔒 AWS Certificate Manager",
+                details: [
+                    "Certificado SSL/TLS gratuito",
+                    "Validación automática por DNS",
+                    "Renovación automática",
+                    "Integración nativa con CloudFront"
+                ]
+            },
+            cloudfront: {
+                title: "⚡ Amazon CloudFront",
+                details: [
+                    "CDN global con 400+ edge locations",
+                    "Cache inteligente de contenido estático",
+                    "Compresión automática (Gzip/Brotli)",
+                    "Headers de seguridad automáticos"
+                ]
+            },
+            s3: {
+                title: "🪣 Amazon S3",
+                details: [
+                    "Bucket: hmartinez.info",
+                    "Hosting de sitio web estático",
+                    "Almacenamiento altamente durable",
+                    "Optimización de costos con Intelligent Tiering"
+                ]
+            },
+            cloudwatch: {
+                title: "📊 Amazon CloudWatch",
+                details: [
+                    "Monitoreo en tiempo real",
+                    "Métricas de performance y errores",
+                    "Alertas automáticas por email",
+                    "Dashboards personalizados"
+                ]
+            },
+            lambda: {
+                title: "⚡ AWS Lambda@Edge",
+                details: [
+                    "Funciones ejecutadas en edge locations",
+                    "Headers de seguridad dinámicos",
+                    "Redirecciones inteligentes",
+                    "Optimización de respuestas"
+                ]
+            }
+        };
+
+        let animationRunning = false;
+        let animationInterval;
+        let infoPanelVisible = false;
+
+        // Event listeners para servicios
+        document.querySelectorAll('.aws-service').forEach(service => {
+            service.addEventListener('click', function() {
+                const serviceKey = this.dataset.service;
+                showServiceInfo(serviceKey);
+            });
+        });
+
+        function showServiceInfo(serviceKey) {
+            const data = serviceData[serviceKey];
+            const infoPanel = document.getElementById('infoPanel');
+            const serviceTitle = document.getElementById('serviceTitle');
+            const serviceDetails = document.getElementById('serviceDetails');
+
+            serviceTitle.textContent = data.title;
+            serviceDetails.innerHTML = '<ul>' + 
+                data.details.map(detail => `<li>${detail}</li>`).join('') + 
+                '</ul>';
+
+            infoPanel.classList.add('active');
+            infoPanelVisible = true;
+        }
+
+        function toggleInfo() {
+            const infoPanel = document.getElementById('infoPanel');
+            if (infoPanelVisible) {
+                infoPanel.classList.remove('active');
+                infoPanelVisible = false;
+            } else {
+                showServiceInfo('user');
+            }
+        }
+
+        function startAnimation() {
+            if (animationRunning) return;
+            
+            animationRunning = true;
+            const lines = document.querySelectorAll('.connection-line');
+            
+            // Mostrar todas las líneas con animación
+            lines.forEach((line, index) => {
+                setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.animation = 'pulse 2s infinite';
+                }, index * 300);
+            });
+
+            // Crear partículas de flujo
+            animationInterval = setInterval(createFlowParticle, 800);
+        }
+
+        function pauseAnimation() {
+            animationRunning = false;
+            if (animationInterval) {
+                clearInterval(animationInterval);
+            }
+            
+            const lines = document.querySelectorAll('.connection-line');
+            lines.forEach(line => {
+                line.style.animation = 'none';
+            });
+        }
+
+        function resetAnimation() {
+            pauseAnimation();
+            
+            const lines = document.querySelectorAll('.connection-line');
+            lines.forEach(line => {
+                line.style.opacity = '0';
+                line.style.animation = 'none';
+            });
+
+            // Limpiar partículas existentes
+            document.querySelectorAll('.flow-animation').forEach(particle => {
+                particle.remove();
+            });
+        }
+
+        function createFlowParticle() {
+            const paths = [
+                { start: {x: 170, y: 90}, end: {x: 250, y: 90} },
+                { start: {x: 390, y: 90}, end: {x: 450, y: 90} },
+                { start: {x: 315, y: 130}, end: {x: 315, y: 200} },
+                { start: {x: 280, y: 300}, end: {x: 280, y: 400} },
+                { start: {x: 290, y: 450}, end: {x: 450, y: 450} }
+            ];
+
+            paths.forEach((path, index) => {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'flow-animation';
+                    particle.style.left = path.start.x + 'px';
+                    particle.style.top = path.start.y + 'px';
+                    
+                    document.querySelector('.diagram-container').appendChild(particle);
+                    
+                    // Animar partícula
+                    particle.style.animation = 'flowAnimation 1.5s ease-in-out';
+                    
+                    const deltaX = path.end.x - path.start.x;
+                    const deltaY = path.end.y - path.start.y;
+                    
+                    particle.animate([
+                        { transform: 'translate(0, 0)' },
+                        { transform: `translate(${deltaX}px, ${deltaY}px)` }
+                    ], {
+                        duration: 1500,
+                        easing: 'ease-in-out'
+                    });
+                    
+                    // Limpiar partícula después de la animación
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 1500);
+                }, index * 200);
+            });
+        }
+
+        // Inicializar con información del usuario
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                showServiceInfo('user');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

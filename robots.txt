@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hmartinez.info/sitemap.xml
+
+# Disallow admin areas (if any in the future)
+Disallow: /admin/
+Disallow: /private/
+
+# Allow all CSS and JS files
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /images/

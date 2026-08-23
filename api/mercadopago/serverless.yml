@@ -1,0 +1,37 @@
+service: mercadopago-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  environment:
+    MERCADOPAGO_ACCESS_TOKEN: ${env:MERCADOPAGO_ACCESS_TOKEN}
+    MERCADOPAGO_WEBHOOK_SECRET: ${env:MERCADOPAGO_WEBHOOK_SECRET, ''}
+
+functions:
+  processPayment:
+    handler: src/handler.processPayment
+    events:
+      - http:
+          path: payment/process
+          method: post
+          cors: true
+
+  webhook:
+    handler: src/handler.webhook
+    events:
+      - http:
+          path: webhook
+          method: post
+
+  createPreference:
+    handler: src/handler.createPreference
+    events:
+      - http:
+          path: preference
+          method: post
+          cors: true
+
+plugins:
+  - serverless-offline

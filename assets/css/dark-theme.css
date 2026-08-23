@@ -1,0 +1,1025 @@
+/* 
+ * Dark Theme Moderno para hmartinez.info
+ * Inspirado en tendencias 2025 - Diseño profesional para Solutions Architect AWS
+ * IMPORTANTE: Estilos con alta especificidad para override
+ */
+
+/* ===== VARIABLES CSS ===== */
+:root {
+  /* Colores principales */
+  --bg-primary: #0a0a0a !important;
+  --bg-secondary: #111111 !important;
+  --bg-tertiary: #1a1a1a !important;
+  --bg-card: #161616 !important;
+  --bg-hover: #222222 !important;
+  
+  /* Colores de texto */
+  --text-primary: #ffffff !important;
+  --text-secondary: #b3b3b3 !important;
+  --text-muted: #888888 !important;
+  
+  /* Colores de acento */
+  --accent-primary: #00d4ff !important;
+  --accent-secondary: #ff6b35 !important;
+  --accent-aws: #ff9900 !important;
+  --accent-success: #00ff88 !important;
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%) !important;
+  --gradient-secondary: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  --gradient-aws: linear-gradient(135deg, #ff9900 0%, #ffb84d 100%) !important;
+  
+  /* Sombras */
+  --shadow-small: 0 2px 10px rgba(0, 212, 255, 0.1) !important;
+  --shadow-medium: 0 8px 30px rgba(0, 212, 255, 0.15) !important;
+  --shadow-large: 0 20px 60px rgba(0, 212, 255, 0.2) !important;
+  --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3) !important;
+  
+  /* Bordes */
+  --border-primary: 1px solid #333333 !important;
+  --border-accent: 1px solid var(--accent-primary) !important;
+  --border-radius: 12px !important;
+  --border-radius-small: 8px !important;
+  
+  /* Transiciones */
+  --transition-fast: 0.2s ease !important;
+  --transition-medium: 0.3s ease !important;
+  --transition-slow: 0.5s ease !important;
+}
+
+/* ===== RESET Y BASE CON ALTA ESPECIFICIDAD ===== */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body, body.is-preload {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  line-height: 1.6 !important;
+  overflow-x: hidden !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth !important;
+}
+
+/* ===== LAYOUT PRINCIPAL CON OVERRIDE ===== */
+#wrapper {
+  background: var(--bg-primary) !important;
+  min-height: 100vh !important;
+}
+
+#main {
+  background: var(--bg-primary) !important;
+  position: relative !important;
+}
+
+#main .inner {
+  background: transparent !important;
+  padding: 2rem !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+/* ===== HEADER CON OVERRIDE ===== */
+#header, header#header {
+  background: rgba(16, 16, 16, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: var(--border-primary) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  padding: 1rem 2rem !important;
+}
+
+#header .logo, header#header .logo {
+  color: var(--text-primary) !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  transition: var(--transition-medium) !important;
+}
+
+#header .logo:hover, header#header .logo:hover {
+  transform: scale(1.05) !important;
+  filter: drop-shadow(var(--shadow-glow)) !important;
+}
+
+/* Iconos sociales en header */
+#header .icons, header#header .icons {
+  display: flex !important;
+  gap: 1rem !important;
+  list-style: none !important;
+}
+
+#header .icons a, header#header .icons a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  background: var(--bg-card) !important;
+  border: var(--border-primary) !important;
+  border-radius: var(--border-radius-small) !important;
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  transition: var(--transition-medium) !important;
+}
+
+#header .icons a:hover, header#header .icons a:hover {
+  background: var(--accent-primary) !important;
+  color: var(--bg-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-medium) !important;
+}
+
+/* ===== BANNER PRINCIPAL CON OVERRIDE ===== */
+#banner, section#banner {
+  background: var(--bg-secondary) !important;
+  border-radius: var(--border-radius) !important;
+  margin: 2rem 0 !important;
+  padding: 3rem !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#banner::before, section#banner::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%) !important;
+  pointer-events: none !important;
+}
+
+#banner .content, section#banner .content {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#banner h1, section#banner h1 {
+  font-size: 3rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 1rem !important;
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  line-height: 1.2 !important;
+}
+
+#banner .content > header p, section#banner .content > header p {
+  font-size: 1.2rem !important;
+  color: var(--accent-aws) !important;
+  font-weight: 600 !important;
+  margin-bottom: 2rem !important;
+}
+
+#banner .content > p, section#banner .content > p,
+#banner .content .description-container p, section#banner .content .description-container p {
+  font-size: 1.1rem !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 2rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Imagen del banner */
+#banner .image.object, section#banner .image.object {
+  position: relative !important;
+}
+
+#banner .image.object img, section#banner .image.object img {
+  border-radius: var(--border-radius) !important;
+  border: 2px solid var(--accent-primary) !important;
+  box-shadow: var(--shadow-large) !important;
+  transition: var(--transition-medium) !important;
+}
+
+#banner .image.object img:hover, section#banner .image.object img:hover {
+  transform: scale(1.02) !important;
+  box-shadow: var(--shadow-glow) !important;
+}
+
+/* ===== BOTONES ===== */
+.button {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: var(--gradient-primary);
+  color: var(--bg-primary);
+  text-decoration: none;
+  border-radius: var(--border-radius-small);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition-medium);
+}
+
+.button:hover::before {
+  left: 100%;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.button.big {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+/* ===== SECCIONES ===== */
+section {
+  margin: 3rem 0;
+}
+
+section header.major {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+section header.major h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+section header.major h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+/* ===== FEATURES (CERTIFICACIONES) ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.features article {
+  background: var(--bg-card);
+  border: var(--border-primary);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  transition: var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.features article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-aws);
+  transform: scaleX(0);
+  transition: var(--transition-medium);
+}
+
+.features article:hover::before {
+  transform: scaleX(1);
+}
+
+.features article:hover {
+  background: var(--bg-hover);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--accent-primary);
+}
+
+.features article .image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-small);
+  margin-bottom: 1.5rem;
+  transition: var(--transition-medium);
+}
+
+.features article:hover .image {
+  background: var(--accent-aws);
+  transform: scale(1.1);
+}
+
+.features article .image img {
+  max-width: 60px;
+  max-height: 60px;
+  transition: var(--transition-medium);
+}
+
+.features article h3 {
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.features article p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== POSTS (EXPERIENCIA) ===== */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.posts article {
+  background: var(--bg-card);
+  border: var(--border-primary);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: var(--transition-medium);
+  position: relative;
+}
+
+.posts article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  opacity: 0;
+  transition: var(--transition-medium);
+}
+
+.posts article:hover::before {
+  opacity: 1;
+}
+
+.posts article:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-large);
+  border-color: var(--accent-primary);
+}
+
+.posts article .image {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.posts article .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-slow);
+}
+
+.posts article:hover .image img {
+  transform: scale(1.1);
+}
+
+.posts article h3 {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.5rem 1.5rem 1rem;
+}
+
+.posts article p {
+  color: var(--text-secondary);
+  margin: 0 1.5rem 1.5rem;
+  line-height: 1.6;
+}
+
+.posts article .actions {
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  background: var(--bg-secondary);
+  border-left: var(--border-primary);
+  position: relative;
+}
+
+#sidebar .inner {
+  padding: 2rem;
+}
+
+/* Menu del sidebar */
+#menu ul {
+  list-style: none;
+}
+
+#menu ul li {
+  margin-bottom: 0.5rem;
+}
+
+#menu ul li a {
+  display: block;
+  padding: 0.8rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--border-radius-small);
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+#menu ul li a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: var(--accent-primary);
+  transition: var(--transition-fast);
+}
+
+#menu ul li a:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  transform: translateX(5px);
+}
+
+#menu ul li a:hover::before {
+  height: 100%;
+}
+
+#menu header.major h2 {
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+#menu header.major h2::after {
+  display: none;
+}
+
+/* Mini posts del sidebar */
+.mini-posts article {
+  background: var(--bg-card);
+  border: var(--border-primary);
+  border-radius: var(--border-radius-small);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: var(--transition-medium);
+}
+
+.mini-posts article:hover {
+  background: var(--bg-hover);
+  transform: scale(1.02);
+}
+
+.mini-posts article .image {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  float: left;
+  margin-right: 1rem;
+}
+
+.mini-posts article .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-posts article p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Información de contacto */
+.contact {
+  list-style: none;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 0;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--bg-tertiary);
+  transition: var(--transition-fast);
+}
+
+.contact li:hover {
+  color: var(--accent-primary);
+  transform: translateX(5px);
+}
+
+.contact li .icon {
+  margin-right: 1rem;
+  color: var(--accent-primary);
+  font-size: 1.2rem;
+}
+
+.contact li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== FOOTER ===== */
+#footer {
+  background: var(--bg-tertiary);
+  border-top: var(--border-primary);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+#footer .copyright {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+#footer .copyright a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+/* ===== EFECTOS ESPECIALES ===== */
+
+/* Partículas de fondo */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 107, 53, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform-origin: left;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+}
+
+/* Aplicar animaciones */
+.features article,
+.posts article,
+#banner {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 1280px) {
+  #main .inner {
+    padding: 1.5rem;
+  }
+  
+  #banner {
+    padding: 2rem;
+  }
+  
+  #banner h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  #header {
+    padding: 1rem;
+  }
+  
+  #banner h1 {
+    font-size: 2rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+  
+  .posts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  #main .inner {
+    padding: 1rem;
+  }
+  
+  #banner {
+    padding: 1.5rem;
+  }
+  
+  #banner h1 {
+    font-size: 1.8rem;
+  }
+  
+  section header.major h2 {
+    font-size: 2rem;
+  }
+  
+  .features article,
+  .posts article {
+    transform: none !important;
+  }
+  
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* ===== MODO ALTO CONTRASTE ===== */
+@media (prefers-contrast: high) {
+  :root {
+    --bg-primary: #000000;
+    --bg-secondary: #111111;
+    --text-primary: #ffffff;
+    --accent-primary: #00ffff;
+  }
+}
+
+/* ===== REDUCIR MOVIMIENTO ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== ESTADÍSTICAS EN BANNER ===== */
+.stats-container {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--border-radius-small);
+  transition: var(--transition-medium);
+  min-width: 120px;
+}
+
+.stat-item:hover {
+  background: rgba(0, 212, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-small);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ===== MEJORAS ADICIONALES PARA TEMA DARK ===== */
+
+/* Efectos de glow en elementos interactivos */
+.button:hover,
+.features article:hover,
+.posts article:hover {
+  box-shadow: 
+    var(--shadow-medium),
+    0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* Mejoras en la tipografía */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Efectos de partículas sutiles */
+.features article::after,
+.posts article::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  opacity: 0;
+  transition: var(--transition-medium);
+}
+
+.features article:hover::after,
+.posts article:hover::after {
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Mejoras en el contraste para accesibilidad */
+.button:focus,
+a:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Efectos de hover mejorados para enlaces */
+a:not(.button) {
+  color: var(--accent-primary);
+  text-decoration: none;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+a:not(.button):hover {
+  color: var(--text-primary);
+}
+
+a:not(.button)::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-primary);
+  transition: var(--transition-fast);
+}
+
+a:not(.button):hover::after {
+  width: 100%;
+}
+
+/* Mejoras responsive para stats */
+@media screen and (max-width: 736px) {
+  .stats-container {
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .stat-item {
+    min-width: 100px;
+    padding: 0.8rem;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+/* Tema para código (si se agrega en el futuro) */
+code, pre {
+  background: var(--bg-tertiary);
+  color: var(--accent-primary);
+  border: var(--border-primary);
+  border-radius: var(--border-radius-small);
+  font-family: 'Fira Code', 'Consolas', monospace;
+}
+
+code {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.9em;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+/* Indicadores de carga y estados */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ===== OVERRIDES AGRESIVOS PARA FORZAR TEMA DARK ===== */
+
+/* Forzar fondo dark en todos los elementos principales */
+body, html, #wrapper, #main, .inner {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+/* Forzar colores de texto */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff !important;
+}
+
+p, span, div {
+  color: #b3b3b3 !important;
+}
+
+/* Forzar estilos de secciones */
+section {
+  background: transparent !important;
+}
+
+/* Forzar estilos de tarjetas */
+.features article {
+  background: #161616 !important;
+  border: 1px solid #333333 !important;
+  color: #ffffff !important;
+}
+
+.posts article {
+  background: #161616 !important;
+  border: 1px solid #333333 !important;
+  color: #ffffff !important;
+}
+
+/* Forzar sidebar */
+#sidebar {
+  background: #111111 !important;
+  border-left: 1px solid #333333 !important;
+}
+
+/* Forzar botones */
+.button {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%) !important;
+  color: #0a0a0a !important;
+  border: none !important;
+}
+
+/* Forzar enlaces */
+a {
+  color: #00d4ff !important;
+}
+
+/* Override específico para elementos que pueden tener estilos inline */
+[style*="background"] {
+  background: #161616 !important;
+}
+
+[style*="color"] {
+  color: #ffffff !important;
+}
+
+/* Asegurar que las fuentes se carguen */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Forzar el tema dark desde el inicio */
+body.is-preload {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+/* Override para cualquier estilo que pueda estar interfiriendo */
+.is-preload * {
+  background-color: transparent !important;
+}
+
+.is-preload #wrapper {
+  background: #0a0a0a !important;
+}
+
+.is-preload #main {
+  background: #0a0a0a !important;
+}
+
+/* Asegurar que el banner tenga el estilo correcto */
+#banner {
+  background: #111111 !important;
+  border: 1px solid #333333 !important;
+}
+
+/* Forzar colores en el header */
+#header {
+  background: rgba(16, 16, 16, 0.95) !important;
+  border-bottom: 1px solid #333333 !important;
+}
+
+/* Debug: Agregar un indicador visual de que el CSS se está cargando */
+body::after {
+  content: "🌙 Dark Theme Loaded";
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: #00d4ff;
+  color: #0a0a0a;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  z-index: 9999;
+  font-family: 'Inter', sans-serif;
+}

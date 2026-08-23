@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Video AWS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        select, input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .canvas-container {
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #videoCanvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .status {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        .recording {
+            color: #ff4444;
+        }
+
+        .ready {
+            color: #44ff44;
+        }
+
+        .processing {
+            color: #ffaa44;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .download-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            font-size: 16px;
+            padding: 15px 30px;
+        }
+
+        .video-preview {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .video-preview video {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Generador de Video AWS - hmartinez.info</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Resolución</label>
+                <select id="resolution">
+                    <option value="1920x1080">1920x1080 (Full HD)</option>
+                    <option value="1280x720">1280x720 (HD)</option>
+                    <option value="3840x2160">3840x2160 (4K)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>FPS</label>
+                <select id="fps">
+                    <option value="30">30 FPS</option>
+                    <option value="60">60 FPS</option>
+                    <option value="24">24 FPS</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>Duración</label>
+                <select id="duration">
+                    <option value="30">30 segundos</option>
+                    <option value="60">1 minuto</option>
+                    <option value="120">2 minutos</option>
+                    <option value="180">3 minutos</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>Estilo</label>
+                <select id="style">
+                    <option value="modern">Moderno</option>
+                    <option value="minimal">Minimalista</option>
+                    <option value="corporate">Corporativo</option>
+                </select>
+            </div>
+            
+            <button class="btn" id="generateBtn" onclick="generateVideo()">🎬 Generar Video</button>
+            <button class="btn" id="stopBtn" onclick="stopGeneration()" disabled>⏹️ Detener</button>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="videoCanvas" width="1920" height="1080"></canvas>
+        </div>
+
+        <div class="status" id="status">
+            <span class="ready">✅ Listo para generar video</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="download-section" id="downloadSection" style="display: none;">
+            <h3>🎉 ¡Video generado exitosamente!</h3>
+            <p>Tu video del diagrama AWS está listo para descargar</p>
+            <button class="btn download-btn" id="downloadBtn">📥 Descargar Video</button>
+        </div>
+
+        <div class="video-preview" id="videoPreview" style="display: none;">
+            <h3>Vista previa del video:</h3>
+            <video id="previewVideo" controls></video>
+        </div>
+    </div>
+
+    <script>
+        class AWSVideoGenerator {
+            constructor() {
+                this.canvas = document.getElementById('videoCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.isGenerating = false;
+                this.mediaRecorder = null;
+                this.recordedChunks = [];
+                this.animationFrame = 0;
+                this.totalFrames = 0;
+                
+                this.setupCanvas();
+                this.loadAssets();
+            }
+
+            setupCanvas() {
+                const resolution = document.getElementById('resolution').value.split('x');
+                this.canvas.width = parseInt(resolution[0]);
+                this.canvas.height = parseInt(resolution[1]);
+                
+                // Configurar contexto para alta calidad
+                this.ctx.imageSmoothingEnabled = true;
+                this.ctx.imageSmoothingQuality = 'high';
+            }
+
+            async loadAssets() {
+                // Cargar iconos y recursos
+                this.assets = {
+                    user: await this.createIcon('👤', '#667eea'),
+                    route53: await this.createIcon('🌐', '#f093fb'),
+                    cloudfront: await this.createIcon('⚡', '#4facfe'),
+                    acm: await this.createIcon('🔒', '#43e97b'),
+                    s3: await this.createIcon('🪣', '#fa709a'),
+                    lambda: await this.createIcon('⚡', '#ffecd2'),
+                    cloudwatch: await this.createIcon('📊', '#a8edea')
+                };
+            }
+
+            async createIcon(emoji, color) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 100;
+                canvas.height = 100;
+                const ctx = canvas.getContext('2d');
+                
+                // Fondo del icono
+                const gradient = ctx.createLinearGradient(0, 0, 100, 100);
+                gradient.addColorStop(0, color);
+                gradient.addColorStop(1, this.adjustColor(color, -30));
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 100, 100);
+                
+                // Emoji
+                ctx.font = '40px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = 'white';
+                ctx.fillText(emoji, 50, 50);
+                
+                return canvas;
+            }
+
+            adjustColor(color, amount) {
+                const num = parseInt(color.replace("#", ""), 16);
+                const amt = Math.round(2.55 * amount);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+            }
+
+            async generateVideo() {
+                if (this.isGenerating) return;
+                
+                this.isGenerating = true;
+                this.animationFrame = 0;
+                this.recordedChunks = [];
+                
+                // Configurar parámetros
+                const fps = parseInt(document.getElementById('fps').value);
+                const duration = parseInt(document.getElementById('duration').value);
+                this.totalFrames = fps * duration;
+                
+                // Actualizar UI
+                document.getElementById('generateBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = false;
+                document.getElementById('status').innerHTML = '<span class="recording">🔴 Generando video...</span>';
+                document.getElementById('downloadSection').style.display = 'none';
+                
+                // Configurar grabación
+                const stream = this.canvas.captureStream(fps);
+                this.mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: 'video/webm;codecs=vp9',
+                    videoBitsPerSecond: 8000000 // 8 Mbps para alta calidad
+                });
+                
+                this.mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        this.recordedChunks.push(event.data);
+                    }
+                };
+                
+                this.mediaRecorder.onstop = () => {
+                    this.finishVideo();
+                };
+                
+                // Iniciar grabación
+                this.mediaRecorder.start();
+                
+                // Iniciar animación
+                this.animate();
+            }
+
+            animate() {
+                if (!this.isGenerating) return;
+                
+                // Limpiar canvas
+                this.ctx.fillStyle = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Calcular progreso
+                const progress = this.animationFrame / this.totalFrames;
+                
+                // Dibujar título
+                this.drawTitle(progress);
+                
+                // Dibujar componentes AWS
+                this.drawAWSComponents(progress);
+                
+                // Dibujar conexiones
+                this.drawConnections(progress);
+                
+                // Dibujar información
+                this.drawInfo(progress);
+                
+                // Actualizar progreso
+                document.getElementById('progressFill').style.width = (progress * 100) + '%';
+                
+                this.animationFrame++;
+                
+                if (this.animationFrame < this.totalFrames) {
+                    requestAnimationFrame(() => this.animate());
+                } else {
+                    this.stopGeneration();
+                }
+            }
+
+            drawTitle(progress) {
+                const ctx = this.ctx;
+                const centerX = this.canvas.width / 2;
+                
+                // Título principal
+                ctx.font = 'bold 48px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#ff9500';
+                ctx.fillText('Arquitectura AWS - hmartinez.info', centerX, 80);
+                
+                // Subtítulo
+                ctx.font = '24px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText('Diagrama Interactivo del Flujo de Datos', centerX, 120);
+            }
+
+            drawAWSComponents(progress) {
+                const components = [
+                    { name: 'user', x: 200, y: 200, appearTime: 0.1 },
+                    { name: 'route53', x: 400, y: 200, appearTime: 0.2 },
+                    { name: 'acm', x: 600, y: 200, appearTime: 0.3 },
+                    { name: 'cloudfront', x: 400, y: 400, appearTime: 0.4 },
+                    { name: 's3', x: 200, y: 600, appearTime: 0.5 },
+                    { name: 'lambda', x: 600, y: 400, appearTime: 0.6 },
+                    { name: 'cloudwatch', x: 600, y: 600, appearTime: 0.7 }
+                ];
+
+                components.forEach(comp => {
+                    if (progress >= comp.appearTime) {
+                        const alpha = Math.min(1, (progress - comp.appearTime) * 5);
+                        this.drawComponent(comp.name, comp.x, comp.y, alpha);
+                    }
+                });
+            }
+
+            drawComponent(name, x, y, alpha) {
+                const ctx = this.ctx;
+                const asset = this.assets[name];
+                
+                if (!asset) return;
+                
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                
+                // Dibujar fondo del componente
+                const gradient = ctx.createRadialGradient(x, y, 0, x, y, 80);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 0.2)');
+                gradient.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.roundRect(x - 80, y - 60, 160, 120, 15);
+                ctx.fill();
+                
+                // Dibujar borde
+                ctx.strokeStyle = 'rgba(255, 149, 0, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Dibujar icono
+                ctx.drawImage(asset, x - 30, y - 40, 60, 60);
+                
+                // Dibujar etiqueta
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'white';
+                ctx.fillText(this.getComponentLabel(name), x, y + 40);
+                
+                ctx.restore();
+            }
+
+            getComponentLabel(name) {
+                const labels = {
+                    user: 'Usuario',
+                    route53: 'Route53',
+                    acm: 'ACM',
+                    cloudfront: 'CloudFront',
+                    s3: 'S3 Bucket',
+                    lambda: 'Lambda@Edge',
+                    cloudwatch: 'CloudWatch'
+                };
+                return labels[name] || name;
+            }
+
+            drawConnections(progress) {
+                const connections = [
+                    { from: {x: 280, y: 200}, to: {x: 320, y: 200}, appearTime: 0.25 },
+                    { from: {x: 480, y: 200}, to: {x: 520, y: 200}, appearTime: 0.35 },
+                    { from: {x: 400, y: 260}, to: {x: 400, y: 340}, appearTime: 0.45 },
+                    { from: {x: 340, y: 400}, to: {x: 260, y: 540}, appearTime: 0.55 },
+                    { from: {x: 460, y: 400}, to: {x: 540, y: 400}, appearTime: 0.65 },
+                    { from: {x: 600, y: 460}, to: {x: 600, y: 540}, appearTime: 0.75 }
+                ];
+
+                connections.forEach(conn => {
+                    if (progress >= conn.appearTime) {
+                        this.drawConnection(conn.from, conn.to, progress - conn.appearTime);
+                    }
+                });
+            }
+
+            drawConnection(from, to, animProgress) {
+                const ctx = this.ctx;
+                const flowProgress = (animProgress * 3) % 1; // Animación de flujo
+                
+                ctx.save();
+                
+                // Línea base
+                ctx.strokeStyle = 'rgba(255, 149, 0, 0.3)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(from.x, from.y);
+                ctx.lineTo(to.x, to.y);
+                ctx.stroke();
+                
+                // Partícula de flujo
+                const particleX = from.x + (to.x - from.x) * flowProgress;
+                const particleY = from.y + (to.y - from.y) * flowProgress;
+                
+                const gradient = ctx.createRadialGradient(particleX, particleY, 0, particleX, particleY, 10);
+                gradient.addColorStop(0, '#ff9500');
+                gradient.addColorStop(1, 'transparent');
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(particleX, particleY, 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+
+            drawInfo(progress) {
+                const ctx = this.ctx;
+                const infoY = this.canvas.height - 150;
+                
+                // Panel de información
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                ctx.fillRect(50, infoY, this.canvas.width - 100, 100);
+                
+                // Borde del panel
+                ctx.strokeStyle = 'rgba(255, 149, 0, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(50, infoY, this.canvas.width - 100, 100);
+                
+                // Texto informativo
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#ff9500';
+                ctx.fillText('🚀 Arquitectura Serverless en AWS', 70, infoY + 30);
+                
+                ctx.font = '16px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText('• Route53 para DNS • CloudFront para CDN global • S3 para hosting estático', 70, infoY + 55);
+                ctx.fillText('• ACM para SSL gratuito • Lambda@Edge para funciones • CloudWatch para monitoreo', 70, infoY + 75);
+            }
+
+            stopGeneration() {
+                this.isGenerating = false;
+                
+                if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+                    this.mediaRecorder.stop();
+                }
+                
+                document.getElementById('generateBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+                document.getElementById('status').innerHTML = '<span class="processing">⏳ Procesando video...</span>';
+            }
+
+            finishVideo() {
+                const blob = new Blob(this.recordedChunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                
+                // Mostrar sección de descarga
+                document.getElementById('downloadSection').style.display = 'block';
+                document.getElementById('status').innerHTML = '<span class="ready">✅ Video generado exitosamente</span>';
+                document.getElementById('progressFill').style.width = '100%';
+                
+                // Configurar botón de descarga
+                const downloadBtn = document.getElementById('downloadBtn');
+                downloadBtn.onclick = () => {
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `aws-diagram-hmartinez-${Date.now()}.webm`;
+                    a.click();
+                };
+                
+                // Mostrar vista previa
+                const previewVideo = document.getElementById('previewVideo');
+                previewVideo.src = url;
+                document.getElementById('videoPreview').style.display = 'block';
+            }
+        }
+
+        // Funciones globales
+        let videoGenerator;
+
+        function generateVideo() {
+            if (!videoGenerator) {
+                videoGenerator = new AWSVideoGenerator();
+            }
+            videoGenerator.setupCanvas();
+            videoGenerator.generateVideo();
+        }
+
+        function stopGeneration() {
+            if (videoGenerator) {
+                videoGenerator.stopGeneration();
+            }
+        }
+
+        // Inicializar cuando se carga la página
+        window.addEventListener('load', () => {
+            videoGenerator = new AWSVideoGenerator();
+        });
+
+        // Actualizar canvas cuando cambie la resolución
+        document.getElementById('resolution').addEventListener('change', () => {
+            if (videoGenerator) {
+                videoGenerator.setupCanvas();
+            }
+        });
+    </script>
+</body>
+</html>

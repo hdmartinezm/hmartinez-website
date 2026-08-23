@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - Tema Dark Moderno</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .preview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #111111;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #333333;
+        }
+        
+        .preview-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .preview-header h1 {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .color-item {
+            background: #161616;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .color-sample {
+            width: 100%;
+            height: 60px;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .bg-primary { background: #0a0a0a; }
+        .bg-secondary { background: #111111; }
+        .bg-tertiary { background: #1a1a1a; }
+        .accent-primary { background: #00d4ff; }
+        .accent-aws { background: #ff9900; }
+        .accent-secondary { background: #ff6b35; }
+        
+        .component-preview {
+            margin-bottom: 2rem;
+        }
+        
+        .component-title {
+            color: #00d4ff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .button-demo {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .button-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .card-demo {
+            background: #161616;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-demo:hover {
+            background: #222222;
+            border-color: #00d4ff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+        }
+        
+        .stats-demo {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-demo {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00d4ff;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #b3b3b3;
+            margin-top: 0.5rem;
+        }
+        
+        .preview-links {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333333;
+        }
+        
+        .preview-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+        
+        .preview-links a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="preview-header">
+            <h1>🌙 Tema Dark Moderno</h1>
+            <p>Preview del nuevo diseño para hmartinez.info</p>
+        </div>
+        
+        <div class="component-preview">
+            <div class="component-title">🎨 Paleta de Colores</div>
+            <div class="color-palette">
+                <div class="color-item">
+                    <div class="color-sample bg-primary"></div>
+                    <div>Fondo Principal</div>
+                    <small>#0a0a0a</small>
+                </div>
+                <div class="color-item">
+                    <div class="color-sample bg-secondary"></div>
+                    <div>Fondo Secundario</div>
+                    <small>#111111</small>
+                </div>
+                <div class="color-item">
+                    <div class="color-sample bg-tertiary"></div>
+                    <div>Fondo Terciario</div>
+                    <small>#1a1a1a</small>
+                </div>
+                <div class="color-item">
+                    <div class="color-sample accent-primary"></div>
+                    <div>Acento Primario</div>
+                    <small>#00d4ff</small>
+                </div>
+                <div class="color-item">
+                    <div class="color-sample accent-aws"></div>
+                    <div>Acento AWS</div>
+                    <small>#ff9900</small>
+                </div>
+                <div class="color-item">
+                    <div class="color-sample accent-secondary"></div>
+                    <div>Acento Secundario</div>
+                    <small>#ff6b35</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="component-preview">
+            <div class="component-title">🔘 Botones</div>
+            <a href="#" class="button-demo">Botón Principal</a>
+            <a href="#" class="button-demo" style="background: linear-gradient(135deg, #ff9900 0%, #ffb84d 100%);">Botón AWS</a>
+        </div>
+        
+        <div class="component-preview">
+            <div class="component-title">📊 Estadísticas</div>
+            <div class="stats-demo">
+                <div class="stat-demo">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Años Experiencia</div>
+                </div>
+                <div class="stat-demo">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Certificaciones AWS</div>
+                </div>
+                <div class="stat-demo">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Proyectos Cloud</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="component-preview">
+            <div class="component-title">🃏 Tarjetas</div>
+            <div class="card-demo">
+                <h3 style="color: #ffffff; margin-top: 0;">AWS Certified Solutions Architect</h3>
+                <p style="color: #b3b3b3; margin-bottom: 0;">Certificación que valida mi experiencia en diseño de arquitecturas escalables y seguras en AWS.</p>
+            </div>
+            <div class="card-demo">
+                <h3 style="color: #ffffff; margin-top: 0;">Cloud EMx Product Development</h3>
+                <p style="color: #b3b3b3; margin-bottom: 0;">Liderazgo en el desarrollo de productos innovadores para servicios administrados en la nube.</p>
+            </div>
+        </div>
+        
+        <div class="preview-links">
+            <p><strong>🚀 El nuevo tema está LIVE en:</strong></p>
+            <a href="https://hmartinez.info" target="_blank">https://hmartinez.info</a>
+            <a href="https://d1e3vi45p7w99p.cloudfront.net" target="_blank">CloudFront Direct</a>
+        </div>
+    </div>
+    
+    <script>
+        // Animación simple para las estadísticas
+        document.addEventListener('DOMContentLoaded', function() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent.replace(/\D/g, ''));
+                const suffix = stat.textContent.replace(/\d/g, '');
+                let current = 0;
+                const increment = target / 30;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + suffix;
+                    }
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>

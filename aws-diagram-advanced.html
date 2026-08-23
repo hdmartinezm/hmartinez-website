@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama AWS Avanzado - Video Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+            overflow: hidden;
+        }
+
+        .timeline-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .timeline {
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .timeline-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .timeline-thumb {
+            position: absolute;
+            top: -5px;
+            width: 16px;
+            height: 16px;
+            background: #ff6b35;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .time-display {
+            color: #ccc;
+            font-size: 14px;
+            min-width: 80px;
+        }
+
+        .speed-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .diagram-stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1200px;
+            height: 700px;
+        }
+
+        .aws-component {
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+        }
+
+        .aws-component.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .aws-component.highlight {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.8));
+        }
+
+        .component-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .component-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .aws-component:hover .component-box::before {
+            transform: translateX(100%);
+        }
+
+        .component-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .component-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ff6b35;
+        }
+
+        .component-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Posiciones específicas */
+        .user-component { top: 50px; left: 50px; }
+        .route53-component { top: 50px; left: 300px; }
+        .acm-component { top: 50px; left: 550px; }
+        .cloudfront-component { top: 250px; left: 300px; }
+        .s3-component { top: 450px; left: 200px; }
+        .lambda-component { top: 250px; left: 600px; }
+        .cloudwatch-component { top: 450px; left: 500px; }
+
+        /* Conexiones animadas */
+        .connection {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            opacity: 0;
+            z-index: -1;
+        }
+
+        .connection.active {
+            opacity: 1;
+            animation: dataFlow 2s infinite;
+        }
+
+        @keyframes dataFlow {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        .connection-horizontal {
+            height: 3px;
+            background-size: 200px 3px;
+        }
+
+        .connection-vertical {
+            width: 3px;
+            background-size: 3px 200px;
+            background: linear-gradient(180deg, transparent, #ff6b35, transparent);
+        }
+
+        /* Conexiones específicas */
+        .conn1 { top: 115px; left: 170px; width: 130px; }
+        .conn2 { top: 115px; left: 420px; width: 130px; }
+        .conn3 { top: 135px; left: 365px; height: 115px; }
+        .conn4 { top: 350px; left: 365px; height: 100px; }
+        .conn5 { top: 515px; left: 320px; width: 180px; }
+        .conn6 { top: 315px; left: 480px; width: 120px; }
+
+        .narration-box {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .narration-box.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .narration-title {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .metrics-panel {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            min-width: 250px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-value {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .chapter-nav {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chapter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-align: left;
+            min-width: 150px;
+        }
+
+        .chapter-btn:hover, .chapter-btn.active {
+            background: rgba(255, 107, 53, 0.3);
+            border-color: #ff6b35;
+            transform: translateX(5px);
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            top: 30px;
+            right: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255, 107, 53, 0.3);
+            border-color: #ff6b35;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <!-- Controles de timeline -->
+        <div class="timeline-controls">
+            <button class="play-btn" id="playBtn">▶️</button>
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timelineProgress"></div>
+                <div class="timeline-thumb" id="timelineThumb"></div>
+            </div>
+            <div class="time-display" id="timeDisplay">0:00 / 2:30</div>
+            <select class="speed-control" id="speedControl">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+            </select>
+        </div>
+
+        <!-- Botón pantalla completa -->
+        <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶</button>
+
+        <!-- Navegación por capítulos -->
+        <div class="chapter-nav">
+            <button class="chapter-btn active" onclick="goToChapter(0)">1. Introducción</button>
+            <button class="chapter-btn" onclick="goToChapter(1)">2. DNS Resolution</button>
+            <button class="chapter-btn" onclick="goToChapter(2)">3. CDN & SSL</button>
+            <button class="chapter-btn" onclick="goToChapter(3)">4. Content Delivery</button>
+            <button class="chapter-btn" onclick="goToChapter(4)">5. Monitoring</button>
+        </div>
+
+        <!-- Caja de narración -->
+        <div class="narration-box" id="narrationBox">
+            <div class="narration-title" id="narrationTitle">Bienvenido</div>
+            <div id="narrationText">
+                Explora la arquitectura AWS de hmartinez.info. Este diagrama interactivo te mostrará cómo fluyen los datos desde el usuario hasta los servicios de AWS.
+            </div>
+        </div>
+
+        <!-- Panel de métricas -->
+        <div class="metrics-panel">
+            <h3 style="color: #ff6b35; margin-bottom: 15px;">📊 Métricas en Tiempo Real</h3>
+            <div class="metric-item">
+                <span>Latencia Global:</span>
+                <span class="metric-value" id="latency">45ms</span>
+            </div>
+            <div class="metric-item">
+                <span>Cache Hit Rate:</span>
+                <span class="metric-value" id="cacheHit">94%</span>
+            </div>
+            <div class="metric-item">
+                <span>Requests/min:</span>
+                <span class="metric-value" id="requests">1,247</span>
+            </div>
+            <div class="metric-item">
+                <span>Uptime:</span>
+                <span class="metric-value">99.99%</span>
+            </div>
+            <div class="metric-item">
+                <span>Data Transfer:</span>
+                <span class="metric-value" id="dataTransfer">2.3 GB</span>
+            </div>
+        </div>
+
+        <!-- Escenario del diagrama -->
+        <div class="diagram-stage">
+            <!-- Componentes AWS -->
+            <div class="aws-component user-component" data-component="user">
+                <div class="component-box">
+                    <span class="component-icon">👤</span>
+                    <div class="component-title">Usuario</div>
+                    <div class="component-desc">Visitante Web</div>
+                </div>
+            </div>
+
+            <div class="aws-component route53-component" data-component="route53">
+                <div class="component-box">
+                    <span class="component-icon">🌐</span>
+                    <div class="component-title">Route53</div>
+                    <div class="component-desc">DNS Management</div>
+                </div>
+            </div>
+
+            <div class="aws-component acm-component" data-component="acm">
+                <div class="component-box">
+                    <span class="component-icon">🔒</span>
+                    <div class="component-title">ACM</div>
+                    <div class="component-desc">SSL Certificate</div>
+                </div>
+            </div>
+
+            <div class="aws-component cloudfront-component" data-component="cloudfront">
+                <div class="component-box">
+                    <span class="component-icon">⚡</span>
+                    <div class="component-title">CloudFront</div>
+                    <div class="component-desc">Global CDN</div>
+                </div>
+            </div>
+
+            <div class="aws-component s3-component" data-component="s3">
+                <div class="component-box">
+                    <span class="component-icon">🪣</span>
+                    <div class="component-title">S3 Bucket</div>
+                    <div class="component-desc">hmartinez.info</div>
+                </div>
+            </div>
+
+            <div class="aws-component lambda-component" data-component="lambda">
+                <div class="component-box">
+                    <span class="component-icon">⚡</span>
+                    <div class="component-title">Lambda@Edge</div>
+                    <div class="component-desc">Edge Functions</div>
+                </div>
+            </div>
+
+            <div class="aws-component cloudwatch-component" data-component="cloudwatch">
+                <div class="component-box">
+                    <span class="component-icon">📊</span>
+                    <div class="component-title">CloudWatch</div>
+                    <div class="component-desc">Monitoring</div>
+                </div>
+            </div>
+
+            <!-- Conexiones -->
+            <div class="connection connection-horizontal conn1"></div>
+            <div class="connection connection-horizontal conn2"></div>
+            <div class="connection connection-vertical conn3"></div>
+            <div class="connection connection-vertical conn4"></div>
+            <div class="connection connection-horizontal conn5"></div>
+            <div class="connection connection-horizontal conn6"></div>
+        </div>
+    </div>
+
+    <script>
+        class AWSVideoPlayer {
+            constructor() {
+                this.isPlaying = false;
+                this.currentTime = 0;
+                this.duration = 150; // 2:30 en segundos
+                this.playbackSpeed = 1;
+                this.currentChapter = 0;
+                
+                this.chapters = [
+                    { time: 0, title: "Introducción", duration: 20 },
+                    { time: 20, title: "DNS Resolution", duration: 30 },
+                    { time: 50, title: "CDN & SSL", duration: 40 },
+                    { time: 90, title: "Content Delivery", duration: 35 },
+                    { time: 125, title: "Monitoring", duration: 25 }
+                ];
+
+                this.narrations = [
+                    {
+                        time: 0,
+                        title: "Arquitectura AWS - Introducción",
+                        text: "Bienvenido al recorrido interactivo por la arquitectura de hmartinez.info. Veremos cómo cada servicio AWS contribuye a una experiencia web rápida y segura."
+                    },
+                    {
+                        time: 20,
+                        title: "Resolución DNS con Route53",
+                        text: "Cuando un usuario visita hmartinez.info, Route53 resuelve el dominio y dirige el tráfico hacia CloudFront para optimizar la entrega de contenido."
+                    },
+                    {
+                        time: 50,
+                        title: "CDN y Certificados SSL",
+                        text: "CloudFront distribuye el contenido globalmente mientras ACM proporciona certificados SSL gratuitos para conexiones seguras HTTPS."
+                    },
+                    {
+                        time: 90,
+                        title: "Entrega de Contenido",
+                        text: "El contenido estático se sirve desde S3, mientras Lambda@Edge ejecuta funciones en el borde para optimizar respuestas y añadir headers de seguridad."
+                    },
+                    {
+                        time: 125,
+                        title: "Monitoreo y Métricas",
+                        text: "CloudWatch supervisa toda la infraestructura, proporcionando métricas en tiempo real y alertas para mantener la alta disponibilidad."
+                    }
+                ];
+
+                this.initializeElements();
+                this.setupEventListeners();
+                this.startMetricsAnimation();
+            }
+
+            initializeElements() {
+                this.playBtn = document.getElementById('playBtn');
+                this.timeline = document.getElementById('timeline');
+                this.timelineProgress = document.getElementById('timelineProgress');
+                this.timelineThumb = document.getElementById('timelineThumb');
+                this.timeDisplay = document.getElementById('timeDisplay');
+                this.speedControl = document.getElementById('speedControl');
+                this.narrationBox = document.getElementById('narrationBox');
+                this.narrationTitle = document.getElementById('narrationTitle');
+                this.narrationText = document.getElementById('narrationText');
+            }
+
+            setupEventListeners() {
+                this.playBtn.addEventListener('click', () => this.togglePlay());
+                this.timeline.addEventListener('click', (e) => this.seekTo(e));
+                this.speedControl.addEventListener('change', (e) => {
+                    this.playbackSpeed = parseFloat(e.target.value);
+                });
+
+                // Event listeners para componentes
+                document.querySelectorAll('.aws-component').forEach(component => {
+                    component.addEventListener('click', () => {
+                        this.highlightComponent(component);
+                    });
+                });
+            }
+
+            togglePlay() {
+                if (this.isPlaying) {
+                    this.pause();
+                } else {
+                    this.play();
+                }
+            }
+
+            play() {
+                this.isPlaying = true;
+                this.playBtn.textContent = '⏸️';
+                this.animationInterval = setInterval(() => {
+                    this.currentTime += 0.1 * this.playbackSpeed;
+                    if (this.currentTime >= this.duration) {
+                        this.currentTime = this.duration;
+                        this.pause();
+                    }
+                    this.updateUI();
+                    this.updateAnimation();
+                }, 100);
+            }
+
+            pause() {
+                this.isPlaying = false;
+                this.playBtn.textContent = '▶️';
+                if (this.animationInterval) {
+                    clearInterval(this.animationInterval);
+                }
+            }
+
+            seekTo(e) {
+                const rect = this.timeline.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const percentage = clickX / rect.width;
+                this.currentTime = percentage * this.duration;
+                this.updateUI();
+                this.updateAnimation();
+            }
+
+            updateUI() {
+                const percentage = (this.currentTime / this.duration) * 100;
+                this.timelineProgress.style.width = percentage + '%';
+                this.timelineThumb.style.left = percentage + '%';
+                
+                const minutes = Math.floor(this.currentTime / 60);
+                const seconds = Math.floor(this.currentTime % 60);
+                const totalMinutes = Math.floor(this.duration / 60);
+                const totalSeconds = Math.floor(this.duration % 60);
+                
+                this.timeDisplay.textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')} / ${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}`;
+            }
+
+            updateAnimation() {
+                // Actualizar narración
+                const currentNarration = this.narrations.find((narr, index) => {
+                    const nextNarr = this.narrations[index + 1];
+                    return this.currentTime >= narr.time && 
+                           (!nextNarr || this.currentTime < nextNarr.time);
+                });
+
+                if (currentNarration) {
+                    this.narrationTitle.textContent = currentNarration.title;
+                    this.narrationText.textContent = currentNarration.text;
+                    this.narrationBox.classList.add('active');
+                }
+
+                // Activar componentes según el tiempo
+                this.activateComponentsByTime();
+                this.activateConnectionsByTime();
+            }
+
+            activateComponentsByTime() {
+                const components = document.querySelectorAll('.aws-component');
+                
+                // Timeline de activación de componentes
+                const activationTimes = {
+                    'user': 5,
+                    'route53': 25,
+                    'acm': 55,
+                    'cloudfront': 60,
+                    'lambda': 95,
+                    's3': 100,
+                    'cloudwatch': 130
+                };
+
+                components.forEach(component => {
+                    const componentType = component.dataset.component;
+                    const activationTime = activationTimes[componentType];
+                    
+                    if (this.currentTime >= activationTime) {
+                        component.classList.add('active');
+                    } else {
+                        component.classList.remove('active');
+                    }
+                });
+            }
+
+            activateConnectionsByTime() {
+                const connections = document.querySelectorAll('.connection');
+                const connectionTimes = [30, 35, 65, 105, 110, 100];
+                
+                connections.forEach((connection, index) => {
+                    if (this.currentTime >= connectionTimes[index]) {
+                        connection.classList.add('active');
+                    } else {
+                        connection.classList.remove('active');
+                    }
+                });
+            }
+
+            highlightComponent(component) {
+                // Remover highlight de otros componentes
+                document.querySelectorAll('.aws-component').forEach(comp => {
+                    comp.classList.remove('highlight');
+                });
+                
+                // Añadir highlight al componente seleccionado
+                component.classList.add('highlight');
+                
+                // Mostrar información específica
+                const componentType = component.dataset.component;
+                this.showComponentInfo(componentType);
+            }
+
+            showComponentInfo(componentType) {
+                const componentInfo = {
+                    user: {
+                        title: "Usuario Final",
+                        text: "El punto de inicio de toda interacción. Los usuarios acceden desde cualquier parte del mundo y reciben contenido optimizado."
+                    },
+                    route53: {
+                        title: "Amazon Route53",
+                        text: "Servicio DNS que resuelve hmartinez.info y dirige el tráfico hacia la infraestructura AWS más cercana."
+                    },
+                    acm: {
+                        title: "AWS Certificate Manager",
+                        text: "Proporciona y gestiona certificados SSL/TLS gratuitos con renovación automática."
+                    },
+                    cloudfront: {
+                        title: "Amazon CloudFront",
+                        text: "CDN global que cache y distribuye contenido desde 400+ ubicaciones edge worldwide."
+                    },
+                    lambda: {
+                        title: "AWS Lambda@Edge",
+                        text: "Ejecuta código en las ubicaciones edge para optimizar respuestas y añadir funcionalidad."
+                    },
+                    s3: {
+                        title: "Amazon S3",
+                        text: "Almacena todos los archivos del sitio web con alta durabilidad y disponibilidad."
+                    },
+                    cloudwatch: {
+                        title: "Amazon CloudWatch",
+                        text: "Monitorea métricas, logs y performance de toda la infraestructura en tiempo real."
+                    }
+                };
+
+                const info = componentInfo[componentType];
+                if (info) {
+                    this.narrationTitle.textContent = info.title;
+                    this.narrationText.textContent = info.text;
+                    this.narrationBox.classList.add('active');
+                }
+            }
+
+            startMetricsAnimation() {
+                setInterval(() => {
+                    // Simular métricas dinámicas
+                    document.getElementById('latency').textContent = 
+                        (40 + Math.random() * 20).toFixed(0) + 'ms';
+                    
+                    document.getElementById('cacheHit').textContent = 
+                        (92 + Math.random() * 6).toFixed(1) + '%';
+                    
+                    document.getElementById('requests').textContent = 
+                        (1200 + Math.random() * 100).toFixed(0);
+                    
+                    document.getElementById('dataTransfer').textContent = 
+                        (2.0 + Math.random() * 1).toFixed(1) + ' GB';
+                }, 2000);
+            }
+        }
+
+        // Funciones globales
+        function goToChapter(chapterIndex) {
+            const player = window.awsPlayer;
+            const chapter = player.chapters[chapterIndex];
+            player.currentTime = chapter.time;
+            player.currentChapter = chapterIndex;
+            player.updateUI();
+            player.updateAnimation();
+            
+            // Actualizar botones de capítulo
+            document.querySelectorAll('.chapter-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === chapterIndex);
+            });
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Inicializar cuando se carga la página
+        window.addEventListener('load', () => {
+            window.awsPlayer = new AWSVideoPlayer();
+        });
+    </script>
+</body>
+</html>

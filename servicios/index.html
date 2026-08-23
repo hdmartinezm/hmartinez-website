@@ -1,0 +1,294 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Servicios - Hector Martinez | Consultoría AWS</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Servicios de consultoría AWS con Hector Martinez. Sesiones 1:1, revisiones de arquitectura y asesoría en cloud computing." />
+		<meta name="keywords" content="Consultoría AWS, Cloud Computing, Solutions Architect, Asesoría AWS, Arquitectura Cloud" />
+		<meta name="author" content="Hector Martinez" />
+		<meta name="robots" content="index, follow" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://hmartinez.info/servicios/" />
+		<meta property="og:title" content="Servicios de Consultoría AWS - Hector Martinez" />
+		<meta property="og:description" content="Sesiones de consultoría 1:1 con un Solutions Architect AWS certificado." />
+		<meta property="og:image" content="https://hmartinez.info/images/pic10.jpg" />
+
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://hmartinez.info/servicios/" />
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="../assets/css/minimalista.css" />
+		<link rel="stylesheet" href="assets/css/servicios.css" />
+
+		<!-- MercadoPago SDK -->
+		<script src="https://sdk.mercadopago.com/js/v2"></script>
+	</head>
+	<body>
+
+		<!-- Header -->
+		<header class="header-minimal">
+			<div class="container">
+				<div class="header-content">
+					<div class="logo">
+						<a href="/">Hector Mtz</a>
+					</div>
+
+					<!-- Navegación Desktop -->
+					<nav class="nav-desktop">
+						<a href="/#home">Inicio</a>
+						<a href="/#about">Sobre Mí</a>
+						<a href="/#experience">Experiencia</a>
+						<a href="/servicios/" class="nav-services active">Servicios</a>
+						<a href="/#contact">Contacto</a>
+					</nav>
+
+					<!-- Menu Hamburger Móvil -->
+					<button class="menu-toggle" id="menuToggle">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
+
+			<!-- Navegación Móvil -->
+			<nav class="nav-mobile" id="navMobile">
+				<a href="/#home" onclick="closeMenu()">Inicio</a>
+				<a href="/#about" onclick="closeMenu()">Sobre Mí</a>
+				<a href="/#experience" onclick="closeMenu()">Experiencia</a>
+				<a href="/servicios/" class="nav-services active" onclick="closeMenu()">Servicios</a>
+				<a href="/#contact" onclick="closeMenu()">Contacto</a>
+			</nav>
+		</header>
+
+		<!-- Main Content -->
+		<main class="main-content">
+
+			<!-- Hero Servicios -->
+			<section class="services-hero">
+				<div class="container">
+					<div class="section-header">
+						<h1>Consultoría AWS</h1>
+						<p>Sesiones personalizadas para optimizar tu infraestructura en la nube</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Status Message (shown after payment redirect) -->
+			<div id="statusMessage" class="status-message" style="display: none;">
+				<div class="container">
+					<div class="status-content"></div>
+				</div>
+			</div>
+
+			<!-- Servicios Grid -->
+			<section class="services-section">
+				<div class="container">
+					<div class="services-grid">
+
+						<!-- Servicio 1: Consultoría 1 hora -->
+						<div class="service-card">
+							<div class="service-header">
+								<span class="service-icon">💡</span>
+								<span class="service-badge">Popular</span>
+							</div>
+							<h3>Consultoría Express</h3>
+							<p class="service-description">
+								Sesión de 1 hora para resolver dudas específicas, revisar arquitecturas
+								o recibir orientación sobre servicios AWS.
+							</p>
+							<ul class="service-features">
+								<li>Videollamada 1:1</li>
+								<li>Revisión de arquitectura</li>
+								<li>Recomendaciones personalizadas</li>
+								<li>Grabación de la sesión</li>
+							</ul>
+							<div class="service-price">
+								<span class="price-amount">$1,500</span>
+								<span class="price-currency">MXN</span>
+							</div>
+							<button class="btn-primary btn-pay"
+								data-service="consultoria-express"
+								data-title="Consultoría Express AWS - 1 hora"
+								data-price="1500">
+								Reservar Sesión
+							</button>
+						</div>
+
+						<!-- Servicio 2: Consultoría 2 horas -->
+						<div class="service-card featured">
+							<div class="service-header">
+								<span class="service-icon">🚀</span>
+								<span class="service-badge recommended">Recomendado</span>
+							</div>
+							<h3>Consultoría Profunda</h3>
+							<p class="service-description">
+								Sesión extendida de 2 horas para análisis detallado de arquitectura,
+								optimización de costos o planificación de migración.
+							</p>
+							<ul class="service-features">
+								<li>Videollamada 1:1 extendida</li>
+								<li>Análisis detallado de arquitectura</li>
+								<li>Documento con recomendaciones</li>
+								<li>Seguimiento por email (7 días)</li>
+								<li>Grabación de la sesión</li>
+							</ul>
+							<div class="service-price">
+								<span class="price-amount">$2,500</span>
+								<span class="price-currency">MXN</span>
+							</div>
+							<button class="btn-primary btn-pay"
+								data-service="consultoria-profunda"
+								data-title="Consultoría Profunda AWS - 2 horas"
+								data-price="2500">
+								Reservar Sesión
+							</button>
+						</div>
+
+						<!-- Servicio 3: Revisión Well-Architected -->
+						<div class="service-card">
+							<div class="service-header">
+								<span class="service-icon">🏗️</span>
+								<span class="service-badge">Premium</span>
+							</div>
+							<h3>Revisión Well-Architected</h3>
+							<p class="service-description">
+								Evaluación completa de tu arquitectura usando el AWS Well-Architected Framework.
+								Incluye reporte detallado con hallazgos y plan de acción.
+							</p>
+							<ul class="service-features">
+								<li>Sesión de discovery (2 horas)</li>
+								<li>Análisis de los 6 pilares</li>
+								<li>Reporte ejecutivo</li>
+								<li>Plan de remediación priorizado</li>
+								<li>Sesión de revisión de hallazgos</li>
+							</ul>
+							<div class="service-price">
+								<span class="price-amount">$8,000</span>
+								<span class="price-currency">MXN</span>
+							</div>
+							<button class="btn-primary btn-pay"
+								data-service="well-architected"
+								data-title="Revisión Well-Architected Framework"
+								data-price="8000">
+								Solicitar Revisión
+							</button>
+						</div>
+
+					</div>
+				</div>
+			</section>
+
+			<!-- Proceso -->
+			<section class="process-section">
+				<div class="container">
+					<div class="section-header">
+						<h2>¿Cómo funciona?</h2>
+						<p>Proceso simple y transparente</p>
+					</div>
+
+					<div class="process-grid">
+						<div class="process-step">
+							<span class="step-number">1</span>
+							<h3>Selecciona</h3>
+							<p>Elige el servicio que mejor se adapte a tus necesidades</p>
+						</div>
+						<div class="process-step">
+							<span class="step-number">2</span>
+							<h3>Paga</h3>
+							<p>Realiza el pago seguro con Mercado Pago</p>
+						</div>
+						<div class="process-step">
+							<span class="step-number">3</span>
+							<h3>Agenda</h3>
+							<p>Recibirás un email para coordinar fecha y hora</p>
+						</div>
+						<div class="process-step">
+							<span class="step-number">4</span>
+							<h3>Conecta</h3>
+							<p>Nos reunimos y trabajamos en tu proyecto</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- FAQ -->
+			<section class="faq-section">
+				<div class="container">
+					<div class="section-header">
+						<h2>Preguntas Frecuentes</h2>
+					</div>
+
+					<div class="faq-grid">
+						<div class="faq-item">
+							<h3>¿Qué métodos de pago aceptan?</h3>
+							<p>Aceptamos tarjetas de crédito/débito, transferencias bancarias y pagos en efectivo a través de Mercado Pago.</p>
+						</div>
+						<div class="faq-item">
+							<h3>¿Cuánto tiempo después del pago puedo agendar?</h3>
+							<p>Recibirás un email de confirmación inmediatamente después del pago con las instrucciones para agendar tu sesión.</p>
+						</div>
+						<div class="faq-item">
+							<h3>¿Qué pasa si necesito reprogramar?</h3>
+							<p>Puedes reprogramar tu sesión hasta 24 horas antes sin costo adicional.</p>
+						</div>
+						<div class="faq-item">
+							<h3>¿Ofrecen factura?</h3>
+							<p>Sí, emitimos factura fiscal (CFDI) para todos los servicios. Solo solicítala al momento de agendar.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- CTA -->
+			<section class="cta-section">
+				<div class="container">
+					<div class="cta-content">
+						<h2>¿Tienes un proyecto específico?</h2>
+						<p>Contáctame directamente para cotizaciones personalizadas o proyectos de mayor alcance.</p>
+						<a href="mailto:hector@hmartinez.info" class="btn-secondary">Contactar</a>
+					</div>
+				</div>
+			</section>
+
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer-minimal">
+			<div class="container">
+				<div class="footer-content">
+					<p>&copy; 2025 Hector Martinez. Todos los derechos reservados.</p>
+					<div class="social-links">
+						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank">💼</a>
+						<a href="https://www.instagram.com/hmartinez.info/" target="_blank">📷</a>
+						<a href="https://builder.aws.com/community/@hectormtz" target="_blank">🏗️</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Loading Overlay -->
+		<div id="loadingOverlay" class="loading-overlay" style="display: none;">
+			<div class="loading-content">
+				<div class="spinner"></div>
+				<p>Procesando pago...</p>
+			</div>
+		</div>
+
+		<!-- Scripts -->
+		<script src="../assets/js/minimalista.js"></script>
+		<script src="assets/js/payment.js"></script>
+
+	</body>
+</html>
