@@ -1,4 +1,4 @@
-service: mercadopago-api
+service: payments-api
 
 provider:
   name: aws
@@ -6,10 +6,15 @@ provider:
   region: us-east-1
   stage: ${opt:stage, 'dev'}
   environment:
+    # MercadoPago
     MERCADOPAGO_ACCESS_TOKEN: ${env:MERCADOPAGO_ACCESS_TOKEN}
     MERCADOPAGO_WEBHOOK_SECRET: ${env:MERCADOPAGO_WEBHOOK_SECRET, ''}
+    # Stripe
+    STRIPE_SECRET_KEY: ${env:STRIPE_SECRET_KEY}
+    STRIPE_WEBHOOK_SECRET: ${env:STRIPE_WEBHOOK_SECRET, ''}
 
 functions:
+  # === MercadoPago ===
   processPayment:
     handler: src/handler.processPayment
     events:
@@ -18,11 +23,11 @@ functions:
           method: post
           cors: true
 
-  webhook:
+  mpWebhook:
     handler: src/handler.webhook
     events:
       - http:
-          path: webhook
+          path: webhook/mercadopago
           method: post
 
   createPreference:
@@ -32,6 +37,22 @@ functions:
           path: preference
           method: post
           cors: true
+
+  # === Stripe ===
+  createCheckoutSession:
+    handler: src/stripe-handler.createCheckoutSession
+    events:
+      - http:
+          path: stripe/checkout
+          method: post
+          cors: true
+
+  stripeWebhook:
+    handler: src/stripe-handler.stripeWebhook
+    events:
+      - http:
+          path: webhook/stripe
+          method: post
 
 plugins:
   - serverless-offline

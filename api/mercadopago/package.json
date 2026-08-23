@@ -1,7 +1,7 @@
 {
-  "name": "mercadopago-api",
-  "version": "1.0.0",
-  "description": "",
+  "name": "payments-api",
+  "version": "1.1.0",
+  "description": "Payment API for hmartinez.info - MercadoPago + Stripe",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -9,12 +9,13 @@
     "deploy": "serverless deploy",
     "deploy:prod": "serverless deploy --stage prod"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["payments", "mercadopago", "stripe"],
+  "author": "Hector Martinez",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "mercadopago": "^3.3.0"
+    "mercadopago": "^3.3.0",
+    "stripe": "^14.0.0"
   },
   "devDependencies": {
     "serverless": "^3.40.0",

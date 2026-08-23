@@ -207,7 +207,7 @@
 						<div class="process-step">
 							<span class="step-number">2</span>
 							<h3>Paga</h3>
-							<p>Realiza el pago seguro con Mercado Pago</p>
+							<p>Elige tu método de pago: Mercado Pago o Stripe</p>
 						</div>
 						<div class="process-step">
 							<span class="step-number">3</span>
@@ -233,7 +233,7 @@
 					<div class="faq-grid">
 						<div class="faq-item">
 							<h3>¿Qué métodos de pago aceptan?</h3>
-							<p>Aceptamos tarjetas de crédito/débito, transferencias bancarias y pagos en efectivo a través de Mercado Pago.</p>
+							<p>Aceptamos Mercado Pago (tarjetas, transferencias, efectivo en OXXO) y Stripe (tarjetas internacionales Visa, Mastercard, Amex).</p>
 						</div>
 						<div class="faq-item">
 							<h3>¿Cuánto tiempo después del pago puedo agendar?</h3>
@@ -277,6 +277,31 @@
 				</div>
 			</div>
 		</footer>
+
+		<!-- Payment Method Modal -->
+		<div id="paymentModal" class="payment-modal" style="display: none;">
+			<div class="modal-overlay"></div>
+			<div class="modal-content">
+				<button class="modal-close" id="modalClose">&times;</button>
+				<h3>Selecciona método de pago</h3>
+				<p class="modal-service-name" id="modalServiceName"></p>
+				<p class="modal-service-price" id="modalServicePrice"></p>
+
+				<div class="payment-options">
+					<button class="payment-option" data-method="mercadopago">
+						<span class="payment-icon">💳</span>
+						<span class="payment-name">Mercado Pago</span>
+						<span class="payment-desc">Tarjetas, transferencias, efectivo</span>
+					</button>
+
+					<button class="payment-option" data-method="stripe">
+						<span class="payment-icon">💎</span>
+						<span class="payment-name">Stripe</span>
+						<span class="payment-desc">Tarjetas internacionales</span>
+					</button>
+				</div>
+			</div>
+		</div>
 
 		<!-- Loading Overlay -->
 		<div id="loadingOverlay" class="loading-overlay" style="display: none;">
