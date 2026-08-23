@@ -8,7 +8,7 @@
 
   // Configuration
   const CONFIG = {
-    apiUrl: 'https://l1eovjqm04.execute-api.us-east-1.amazonaws.com/dev',
+    apiUrl: 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev',
     useSandbox: false
   };
 

@@ -101,7 +101,7 @@ module.exports.processPayment = async (event) => {
       statement_descriptor: 'HMTZ CONSULT',
       external_reference: externalReference,
       three_d_secure_mode: body.three_d_secure_mode || 'optional',
-      notification_url: 'https://l1eovjqm04.execute-api.us-east-1.amazonaws.com/dev/webhook',
+      notification_url: 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev/webhook/mercadopago',
       payer: {
         email: body.payer.email,
         identification: body.payer.identification,
@@ -358,7 +358,7 @@ module.exports.createPreference = async (event) => {
         pending: 'https://hmartinez.info/servicios/?status=pending',
       },
       auto_return: 'approved',
-      notification_url: 'https://l1eovjqm04.execute-api.us-east-1.amazonaws.com/dev/webhook',
+      notification_url: 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev/webhook/mercadopago',
     };
 
     const result = await preference.create({ body: preferenceData });
