@@ -3,605 +3,362 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Servicios | hmartinez.info</title>
-  <meta name="description" content="Servicios de consultoría técnica con Hector Martinez. Sesiones 1:1, paquetes y mentoría mensual." />
-  <link rel="canonical" href="https://hmartinez.info/servicios/" />
+  <title>Servicios de Consultoría | Hector Martinez</title>
+  <meta name="description" content="Servicios de consultoría AWS y mentoría técnica con Hector Martinez, Solutions Architect certificado.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
-      --ink: #1a1a1a;
-      --paper: #faf9f7;
-      --accent: #2d5a27;
-      --accent-light: #e8f0e7;
-      --muted: #6b6b6b;
-      --border: #e5e3df;
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1a1a1a;
+      --bg-card: #161616;
+      --bg-hover: #222222;
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --text-muted: #888888;
+      --accent-primary: #00d4ff;
+      --accent-secondary: #ff6b35;
+      --accent-aws: #ff9900;
+      --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.2);
+      --border-radius: 16px;
+      --border-radius-small: 8px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.6;
     }
-
-    /* Header */
     header {
-      padding: 2rem 2rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000; padding: 1rem 2rem;
     }
-
+    .header-content {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
     .logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      color: var(--ink);
-      text-decoration: none;
+      font-size: 1.5rem; font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; text-decoration: none;
     }
-
-    /* Hero */
+    .back-link {
+      color: var(--text-secondary); text-decoration: none; font-weight: 500;
+      display: flex; align-items: center; gap: 0.5rem; transition: var(--transition);
+    }
+    .back-link:hover { color: var(--accent-primary); }
     .hero {
-      text-align: center;
-      padding: 2rem 2rem 5rem;
-      max-width: 800px;
-      margin: 0 auto;
+      padding: 10rem 2rem 5rem; text-align: center;
+      position: relative; overflow: hidden;
     }
-
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+      pointer-events: none;
     }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--muted);
-      max-width: 500px;
-      margin: 0 auto;
+    .hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero h1 .highlight {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; line-height: 1.7; }
 
-    /* Status Message */
-    .status-message {
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      padding: 0 2rem;
-      display: none;
-    }
-
-    .status-content {
-      padding: 1.25rem 1.5rem;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .status-content.success {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-
-    .status-content.pending {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      color: #854d0e;
-    }
-
-    .status-content.error {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-    }
-
-    .status-content h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .status-content p {
-      font-size: 0.95rem;
-      margin: 0;
-    }
-
-    /* Services Grid */
-    .services {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem 6rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    /* Service Card */
+    .services { max-width: 1200px; margin: 0 auto; padding: 0 2rem 6rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
     .service-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius); padding: 2rem;
+      display: flex; flex-direction: column; transition: var(--transition);
+      cursor: pointer; position: relative; overflow: hidden;
     }
-
-    .service-card:hover {
-      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
-      transform: translateY(-4px);
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--gradient-primary); transform: scaleX(0); transition: var(--transition);
     }
-
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); border-color: var(--accent-primary); }
     .service-card.featured {
-      border-color: var(--accent);
-      position: relative;
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 255, 0.1) 100%);
+      border-color: rgba(0, 212, 255, 0.3);
     }
-
-    .service-card.featured::before {
-      content: 'Mas popular';
-      position: absolute;
-      top: -12px;
-      left: 24px;
-      background: var(--accent);
-      color: white;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.75rem;
-      border-radius: 4px;
+    .service-card.featured::before { transform: scaleX(1); }
+    .featured-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--gradient-primary); color: var(--bg-primary);
+      font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.75rem;
+      border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;
     }
-
     .service-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--accent-light);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
+      width: 56px; height: 56px; background: rgba(0, 212, 255, 0.1);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem; font-size: 1.75rem;
     }
-
-    .service-icon svg {
-      width: 24px;
-      height: 24px;
-      color: var(--accent);
-    }
-
-    .service-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 0.5rem;
-    }
-
-    .service-description {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .service-features {
-      list-style: none;
-      margin-bottom: 2rem;
-    }
-
-    .service-features li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-      padding: 0.375rem 0;
-    }
-
-    .service-features li svg {
-      width: 16px;
-      height: 16px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .service-price {
-      display: flex;
-      align-items: baseline;
-      gap: 0.25rem;
-      margin-bottom: 1.5rem;
-    }
-
+    .service-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .service-description { color: var(--text-secondary); font-size: 1rem; margin-bottom: 1.5rem; flex-grow: 1; line-height: 1.6; }
+    .service-features { list-style: none; margin-bottom: 2rem; }
+    .service-features li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; color: var(--text-secondary); padding: 0.5rem 0; }
+    .service-features li svg { width: 18px; height: 18px; color: var(--accent-primary); flex-shrink: 0; }
+    .service-price { display: flex; align-items: baseline; gap: 0.375rem; margin-bottom: 1.5rem; }
     .price-amount {
-      font-size: 2.25rem;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 2.5rem; font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
-    .price-currency {
-      font-size: 1rem;
-      color: var(--muted);
-    }
-
+    .price-currency { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
     .service-btn {
-      width: 100%;
-      padding: 1rem;
-      font-size: 1rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: var(--ink);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
+      width: 100%; padding: 1rem 1.5rem; font-size: 1rem; font-weight: 600;
+      font-family: inherit; color: var(--bg-primary); background: var(--gradient-primary);
+      border: none; border-radius: var(--border-radius-small); cursor: pointer; transition: var(--transition);
     }
-
-    .service-btn:hover {
-      background: #333;
-    }
-
-    .service-btn:active {
-      transform: scale(0.98);
-    }
-
-    .service-card.featured .service-btn {
-      background: var(--accent);
-    }
-
-    .service-card.featured .service-btn:hover {
-      background: #234a1f;
-    }
-
-    /* Footer */
+    .service-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
     footer {
-      text-align: center;
-      padding: 3rem 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.875rem;
+      background: var(--bg-tertiary); border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;
     }
+    footer a { color: var(--accent-primary); text-decoration: none; }
 
-    footer a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    /* Modal */
+    /* Modal styles */
     .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px);
+      z-index: 2000; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
     }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
+    .modal-overlay.active { display: flex; }
     .modal {
-      background: white;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 420px;
-      overflow: hidden;
-      animation: modalIn 0.3s ease;
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius); width: 100%; max-width: 480px;
+      overflow: hidden; animation: modalIn 0.3s ease; position: relative; margin: 2rem 0;
     }
-
+    .modal::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--gradient-primary);
+    }
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: scale(0.95) translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
     .modal-header {
-      padding: 2rem 2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+      padding: 2rem 2rem 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; justify-content: space-between; align-items: flex-start;
     }
-
-    .modal-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      margin-bottom: 0.25rem;
+    .modal-header-info { flex: 1; }
+    .modal-close {
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      padding: 0.5rem; margin: -0.5rem -0.5rem 0 0; font-size: 1.5rem; line-height: 1; transition: var(--transition);
     }
-
-    .modal-price {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 0.25rem;
-    }
-
+    .modal-close:hover { color: var(--text-primary); }
+    .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .modal-price { display: flex; align-items: baseline; gap: 0.25rem; }
     .modal-price-amount {
-      font-size: 1.75rem;
-      font-weight: 700;
+      font-size: 1.75rem; font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
-    .modal-price-currency {
-      color: var(--muted);
-    }
-
-    .modal-body {
-      padding: 1.5rem 2rem 2rem;
-    }
-
+    .modal-price-currency { color: var(--text-muted); }
+    .modal-body { padding: 1.5rem 2rem 2rem; }
     .modal-subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
+      text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;
     }
 
-    .payment-options {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
+    /* Payment options */
+    .payment-options { display: flex; flex-direction: column; gap: 1rem; }
     .payment-option {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem;
-      background: var(--paper);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-      font-family: inherit;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem; background: var(--bg-secondary);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius-small);
+      cursor: pointer; transition: var(--transition); text-align: left;
     }
-
     .payment-option:hover {
-      border-color: var(--accent);
-      background: var(--accent-light);
+      border-color: var(--accent-primary);
+      background: rgba(0, 212, 255, 0.05);
     }
+    .payment-icon { font-size: 2rem; flex-shrink: 0; }
+    .payment-info { flex: 1; }
+    .payment-name { display: block; font-size: 1.1rem; font-weight: 600; color: var(--text-primary); }
+    .payment-desc { display: block; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
 
-    .payment-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
-    }
-
-    .payment-info {
-      flex-grow: 1;
-    }
-
-    .payment-name {
-      display: block;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .payment-desc {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .secure-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .secure-note svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* Loading */
+    /* Loading overlay */
     .loading-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.95);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
+      display: none; position: fixed; inset: 0;
+      background: rgba(10, 10, 10, 0.95); z-index: 3000;
+      align-items: center; justify-content: center; flex-direction: column;
     }
-
-    .loading-overlay.active {
-      display: flex;
-    }
-
+    .loading-overlay.active { display: flex; }
     .spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
+      width: 50px; height: 50px;
+      border: 3px solid rgba(0, 212, 255, 0.1);
+      border-top-color: var(--accent-primary);
+      border-radius: 50%; animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { color: var(--text-secondary); font-size: 1.1rem; }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    /* Status message */
+    .status-message {
+      display: none; max-width: 600px; margin: 2rem auto;
+      padding: 0 2rem;
     }
+    .status-message.active { display: block; }
+    .status-content {
+      padding: 2rem; border-radius: var(--border-radius);
+      text-align: center;
+    }
+    .status-content.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .status-content.success h3 { color: #22c55e; }
+    .status-content.pending {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+    .status-content.pending h3 { color: #eab308; }
+    .status-content.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .status-content.error h3 { color: #ef4444; }
+    .status-content h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .status-content p { color: var(--text-secondary); line-height: 1.6; }
 
-    @media (max-width: 640px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      .services { padding: 0 1.5rem 4rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <a href="/" class="logo">hmartinez.info</a>
+    <div class="header-content">
+      <a href="/" class="logo">Hector Mtz</a>
+      <a href="/" class="back-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        Volver al inicio
+      </a>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>Servicios de consultoria</h1>
-    <p>Sesiones personalizadas para ayudarte a resolver tus dudas tecnicas y llevar tu proyecto al siguiente nivel.</p>
+    <div class="hero-content">
+      <h1>Servicios de <span class="highlight">Consultoría</span></h1>
+      <p>Sesiones personalizadas para ayudarte a resolver dudas técnicas, optimizar tu arquitectura en la nube y acelerar tu crecimiento profesional.</p>
+    </div>
   </section>
 
   <!-- Status Message -->
   <div class="status-message" id="statusMessage">
-    <div class="status-content"></div>
+    <div class="status-content">
+      <h3></h3>
+      <p></p>
+    </div>
   </div>
 
   <section class="services">
     <div class="services-grid">
-
-      <!-- SERVICIO 1: Consulta por hora -->
       <div class="service-card" data-title="Consulta por Hora" data-price="1500">
-        <div class="service-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        </div>
+        <div class="service-icon">&#9201;</div>
         <h3 class="service-title">Consulta por Hora</h3>
-        <p class="service-description">Sesion flexible para resolver dudas tecnicas, revisar codigo o planificar tu proyecto.</p>
+        <p class="service-description">Sesión flexible para resolver dudas técnicas, revisar código o planificar tu proyecto en AWS.</p>
         <ul class="service-features">
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Videollamada 1:1
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Agenda flexible
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Sin compromiso
-          </li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Videollamada 1:1</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Agenda flexible</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Sin compromiso</li>
         </ul>
-        <div class="service-price">
-          <span class="price-amount">$1,500</span>
-          <span class="price-currency">MXN/hora</span>
-        </div>
-        <button class="service-btn">Agendar</button>
+        <div class="service-price"><span class="price-amount">$1,500</span><span class="price-currency">MXN/hora</span></div>
+        <button class="service-btn">Contratar</button>
       </div>
 
-      <!-- SERVICIO 2: Paquete 10 horas (DESTACADO) -->
       <div class="service-card featured" data-title="Paquete 10 Horas" data-price="7500">
-        <div class="service-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-        </div>
+        <span class="featured-badge">Más popular</span>
+        <div class="service-icon">&#128230;</div>
         <h3 class="service-title">Paquete 10 Horas</h3>
-        <p class="service-description">Bloque de consultoria con 50% de descuento. Ideal para proyectos que requieren acompanamiento continuo.</p>
+        <p class="service-description">Bloque de consultoría con 50% de descuento. Ideal para proyectos que requieren acompañamiento continuo.</p>
         <ul class="service-features">
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            10 horas de consultoria
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Valido por 3 meses
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            50% de ahorro
-          </li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>10 horas de consultoría</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Válido por 3 meses</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>50% de ahorro</li>
         </ul>
-        <div class="service-price">
-          <span class="price-amount">$7,500</span>
-          <span class="price-currency">MXN</span>
-        </div>
-        <button class="service-btn">Comprar paquete</button>
+        <div class="service-price"><span class="price-amount">$7,500</span><span class="price-currency">MXN</span></div>
+        <button class="service-btn">Contratar</button>
       </div>
 
-      <!-- SERVICIO 3: Mentoria mensual -->
-      <div class="service-card" data-title="Mentoria Mensual" data-price="15000">
-        <div class="service-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-        </div>
-        <h3 class="service-title">Mentoria Mensual</h3>
-        <p class="service-description">Acompanamiento completo con sesiones semanales y soporte tecnico para acelerar tu crecimiento.</p>
+      <div class="service-card" data-title="Mentoría Mensual" data-price="15000">
+        <div class="service-icon">&#128640;</div>
+        <h3 class="service-title">Mentoría Mensual</h3>
+        <p class="service-description">Acompañamiento completo con sesiones semanales y soporte técnico para acelerar tu crecimiento profesional.</p>
         <ul class="service-features">
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            4 sesiones de 1 hora
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            10 horas de apoyo tecnico
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Revision de codigo
-          </li>
-          <li>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Soporte por chat
-          </li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>4 sesiones de 1 hora</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>10 horas de apoyo técnico</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Revisión de código</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Soporte por chat</li>
         </ul>
-        <div class="service-price">
-          <span class="price-amount">$15,000</span>
-          <span class="price-currency">MXN</span>
-        </div>
-        <button class="service-btn">Comenzar</button>
+        <div class="service-price"><span class="price-amount">$15,000</span><span class="price-currency">MXN</span></div>
+        <button class="service-btn">Contratar</button>
       </div>
-
     </div>
   </section>
 
   <footer>
-    <p>Pagos seguros con Mercado Pago y Stripe &middot; <a href="mailto:hector@hmartinez.info">hector@hmartinez.info</a></p>
+    <p>Pagos seguros con Mercado Pago y Stripe · <a href="mailto:hector@hmartinez.info">hector@hmartinez.info</a></p>
   </footer>
 
-  <!-- Modal de pago -->
+  <!-- Payment Method Modal -->
   <div class="modal-overlay" id="paymentModal">
     <div class="modal">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">Servicio</h2>
-        <div class="modal-price">
-          <span class="modal-price-amount" id="modalPrice">$0</span>
-          <span class="modal-price-currency">MXN</span>
+        <div class="modal-header-info">
+          <h2 class="modal-title" id="modalTitle">Servicio</h2>
+          <div class="modal-price">
+            <span class="modal-price-amount" id="modalPrice">$0</span>
+            <span class="modal-price-currency">MXN</span>
+          </div>
         </div>
+        <button class="modal-close" id="modalClose">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="modal-subtitle">Selecciona tu metodo de pago</p>
-
+        <p class="modal-subtitle">Selecciona tu método de pago preferido</p>
         <div class="payment-options">
           <button class="payment-option" data-method="mercadopago">
             <span class="payment-icon">💳</span>
             <div class="payment-info">
               <span class="payment-name">Mercado Pago</span>
-              <span class="payment-desc">Tarjetas, transferencias, efectivo (OXXO)</span>
+              <span class="payment-desc">Tarjetas, OXXO, transferencia y más</span>
             </div>
           </button>
-
           <button class="payment-option" data-method="stripe">
             <span class="payment-icon">💎</span>
             <div class="payment-info">
               <span class="payment-name">Stripe</span>
-              <span class="payment-desc">Tarjetas internacionales (Visa, Mastercard, Amex)</span>
+              <span class="payment-desc">Tarjetas de crédito y débito internacionales</span>
             </div>
           </button>
-        </div>
-
-        <div class="secure-note">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-          Pago seguro y encriptado
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Loading -->
+  <!-- Loading Overlay -->
   <div class="loading-overlay" id="loadingOverlay">
     <div class="spinner"></div>
+    <p class="loading-text">Procesando...</p>
   </div>
 
   <script>
@@ -614,146 +371,187 @@
 
       let selectedService = null;
 
+      // DOM Elements
       const modal = document.getElementById('paymentModal');
       const modalTitle = document.getElementById('modalTitle');
       const modalPrice = document.getElementById('modalPrice');
+      const modalClose = document.getElementById('modalClose');
       const loadingOverlay = document.getElementById('loadingOverlay');
       const statusMessage = document.getElementById('statusMessage');
+      const paymentOptions = document.querySelectorAll('.payment-option');
 
-      // Format price
       function formatPrice(price) {
         return '$' + price.toLocaleString('es-MX');
       }
 
-      // Check payment status from URL
-      function checkPaymentStatus() {
-        const params = new URLSearchParams(window.location.search);
-        const status = params.get('status');
+      function showLoading(show) {
+        if (show) {
+          loadingOverlay.classList.add('active');
+        } else {
+          loadingOverlay.classList.remove('active');
+        }
+      }
+
+      function showStatusMessage(statusClass, title, message) {
+        const statusContent = statusMessage.querySelector('.status-content');
+        statusContent.className = 'status-content ' + statusClass;
+
+        const h3 = statusContent.querySelector('h3');
+        const p = statusContent.querySelector('p');
+        h3.textContent = title;
+        p.textContent = message;
+
+        statusMessage.classList.add('active');
+        statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function openModal(title, price) {
+        selectedService = { title, price };
+        modalTitle.textContent = title;
+        modalPrice.textContent = formatPrice(price);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      async function processWithMercadoPago() {
+        showLoading(true);
+        try {
+          const response = await fetch(CONFIG.apiUrl + '/preference', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title: selectedService.title,
+              price: selectedService.price
+            })
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(function() { return {}; });
+            throw new Error(errorData.error || 'Error en Mercado Pago');
+          }
+
+          const data = await response.json();
+
+          if (data.init_point) {
+            window.location.href = data.init_point;
+          } else {
+            throw new Error('No se recibió URL de checkout');
+          }
+        } catch (error) {
+          console.error('MercadoPago error:', error);
+          showLoading(false);
+          showStatusMessage('error', 'Error', 'Error al procesar el pago. Por favor intenta de nuevo.');
+        }
+      }
+
+      async function processWithStripe() {
+        showLoading(true);
+        try {
+          const response = await fetch(CONFIG.apiUrl + '/stripe/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title: selectedService.title,
+              price: selectedService.price,
+              service: selectedService.title.toLowerCase().replace(/\s+/g, '-')
+            })
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(function() { return {}; });
+            throw new Error(errorData.error || 'Error en Stripe');
+          }
+
+          const data = await response.json();
+
+          if (data.url) {
+            window.location.href = data.url;
+          } else {
+            throw new Error('No se recibió URL de checkout');
+          }
+        } catch (error) {
+          console.error('Stripe error:', error);
+          showLoading(false);
+          showStatusMessage('error', 'Error', 'Error al procesar el pago. Por favor intenta de nuevo.');
+        }
+      }
+
+      function handlePaymentStatus() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
 
         if (!status) return;
 
-        let statusClass, title, message;
+        var statusClass, title, message;
 
         switch (status) {
           case 'success':
           case 'approved':
             statusClass = 'success';
-            title = 'Pago exitoso!';
-            message = 'Tu pago ha sido procesado. Recibiras un email con los detalles para agendar.';
+            title = '¡Pago exitoso!';
+            message = 'Tu pago ha sido procesado correctamente. Recibirás un email con los detalles para agendar tu sesión.';
             break;
+
           case 'pending':
           case 'in_process':
             statusClass = 'pending';
             title = 'Pago pendiente';
-            message = 'Tu pago esta siendo procesado. Te notificaremos cuando se complete.';
+            message = 'Tu pago está siendo procesado. Te notificaremos cuando se complete.';
             break;
-          default:
+
+          case 'failure':
+          case 'rejected':
+          case 'cancelled':
             statusClass = 'error';
             title = 'Pago no completado';
-            message = 'Hubo un problema con tu pago. Por favor intenta de nuevo.';
+            message = 'El pago no pudo ser procesado. Por favor intenta de nuevo o usa otro método de pago.';
+            break;
+
+          default:
+            return;
         }
 
-        const content = statusMessage.querySelector('.status-content');
-        content.className = 'status-content ' + statusClass;
-        content.textContent = '';
+        showStatusMessage(statusClass, title, message);
 
-        const h3 = document.createElement('h3');
-        h3.textContent = title;
-        const p = document.createElement('p');
-        p.textContent = message;
-
-        content.appendChild(h3);
-        content.appendChild(p);
-        statusMessage.style.display = 'block';
-
+        // Clean URL
         window.history.replaceState({}, document.title, window.location.pathname);
       }
 
-      // Open modal
-      document.querySelectorAll('.service-card').forEach(card => {
-        card.querySelector('.service-btn').addEventListener('click', () => {
-          selectedService = {
-            title: card.dataset.title,
-            price: parseInt(card.dataset.price, 10)
-          };
-
-          modalTitle.textContent = selectedService.title;
-          modalPrice.textContent = formatPrice(selectedService.price);
-          modal.classList.add('active');
+      // Event listeners
+      document.querySelectorAll('.service-card').forEach(function(card) {
+        card.querySelector('.service-btn').addEventListener('click', function() {
+          openModal(card.dataset.title, parseInt(card.dataset.price, 10));
         });
       });
 
-      // Close modal
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('active');
-        }
-      });
+      paymentOptions.forEach(function(option) {
+        option.addEventListener('click', function() {
+          var method = this.dataset.method;
+          closeModal();
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') modal.classList.remove('active');
-      });
-
-      // Payment method selection
-      document.querySelectorAll('.payment-option').forEach(option => {
-        option.addEventListener('click', async () => {
-          const method = option.dataset.method;
-
-          modal.classList.remove('active');
-          loadingOverlay.classList.add('active');
-
-          try {
-            if (method === 'mercadopago') {
-              await payWithMercadoPago();
-            } else {
-              await payWithStripe();
-            }
-          } catch (error) {
-            console.error('Payment error:', error);
-            loadingOverlay.classList.remove('active');
-            alert('Error al procesar el pago. Por favor intenta de nuevo.');
+          if (method === 'mercadopago') {
+            processWithMercadoPago();
+          } else if (method === 'stripe') {
+            processWithStripe();
           }
         });
       });
 
-      async function payWithMercadoPago() {
-        const response = await fetch(CONFIG.apiUrl + '/preference', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: selectedService.title,
-            price: selectedService.price
-          })
-        });
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+      });
 
-        const data = await response.json();
-        if (data.init_point) {
-          window.location.href = data.init_point;
-        } else {
-          throw new Error('No checkout URL');
-        }
-      }
-
-      async function payWithStripe() {
-        const response = await fetch(CONFIG.apiUrl + '/stripe/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: selectedService.title,
-            price: selectedService.price
-          })
-        });
-
-        const data = await response.json();
-        if (data.url) {
-          window.location.href = data.url;
-        } else {
-          throw new Error('No checkout URL');
-        }
-      }
-
-      // Init
-      checkPaymentStatus();
+      // Initialize
+      handlePaymentStatus();
     })();
   </script>
 </body>
