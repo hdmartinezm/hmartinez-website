@@ -359,6 +359,11 @@ module.exports.createPreference = async (event) => {
       },
       auto_return: 'approved',
       notification_url: 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev/webhook/mercadopago',
+      payment_methods: {
+        excluded_payment_types: [],
+        excluded_payment_methods: [],
+        installments: 12,
+      },
     };
 
     const result = await preference.create({ body: preferenceData });
