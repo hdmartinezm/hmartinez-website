@@ -3,6 +3,9 @@
 # Script para actualizar S3 y Route53 para hmartinez.info
 # Ejecutar desde la carpeta raíz del proyecto
 
+# Configuración de AWS
+export AWS_PROFILE=MasterClaude
+
 # Variables configuradas para hmartinez.info
 BUCKET_NAME="hmartinez.info"
 DISTRIBUTION_ID=""  # Se detectará automáticamente o déjalo vacío si no tienes CloudFront
@@ -11,7 +14,19 @@ echo "🚀 Iniciando actualización de hmartinez.info..."
 
 # 1. Sincronizar archivos con S3
 echo "📁 Subiendo archivos a S3..."
-aws s3 sync . s3://hmartinez.info --exclude "*.sh" --exclude "*.md" --exclude "analytics-setup.html" --exclude ".git/*" --exclude "aws-deployment-commands.sh" --exclude "cloudfront-setup.json" --delete
+aws s3 sync . s3://hmartinez.info \
+  --exclude "*.sh" \
+  --exclude "*.md" \
+  --exclude "analytics-setup.html" \
+  --exclude ".git/*" \
+  --exclude "aws-deployment-commands.sh" \
+  --exclude "cloudfront-setup.json" \
+  --exclude "node_modules/*" \
+  --exclude "api/*" \
+  --exclude ".serverless/*" \
+  --exclude "*.zip" \
+  --exclude ".vscode/*" \
+  --delete
 
 # 2. Configurar headers para archivos específicos
 echo "⚙️ Configurando headers de cache..."
@@ -55,20 +70,22 @@ aws s3 cp sitemap.xml s3://hmartinez.info/sitemap.xml \
 # 3. Detectar y configurar CloudFront automáticamente
 echo "🔍 Detectando distribución de CloudFront..."
 DISTRIBUTION_ID=$(aws cloudfront list-distributions \
-  --query "DistributionList.Items[?Origins.Items[0].DomainName=='hmartinez.info.s3.amazonaws.com'].Id" \
+  --query "DistributionList.Items[?Aliases.Items[0]=='hmartinez.info'].Id" \
   --output text)
 
 if [ ! -z "$DISTRIBUTION_ID" ] && [ "$DISTRIBUTION_ID" != "None" ]; then
     echo "📡 CloudFront detectado: $DISTRIBUTION_ID"
     echo "🔄 Invalidando cache de CloudFront..."
-    aws cloudfront create-invalidation \
+    INVALIDATION_ID=$(aws cloudfront create-invalidation \
       --distribution-id $DISTRIBUTION_ID \
-      --paths "/*"
-    
-    echo "⏳ Esperando que la invalidación se complete..."
+      --paths "/*" \
+      --query 'Invalidation.Id' \
+      --output text)
+
+    echo "⏳ Esperando que la invalidación $INVALIDATION_ID se complete..."
     aws cloudfront wait invalidation-completed \
       --distribution-id $DISTRIBUTION_ID \
-      --id $(aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*" --query 'Invalidation.Id' --output text)
+      --id $INVALIDATION_ID
 else
     echo "⚠️  No se detectó CloudFront. El sitio funcionará directamente desde S3."
     echo "💡 Recomendación: Configurar CloudFront para mejor performance y HTTPS."
