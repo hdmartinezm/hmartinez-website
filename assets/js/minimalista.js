@@ -60,6 +60,14 @@ document.addEventListener('DOMContentLoaded', function() {
             'contact.location': 'Ubicación',
             'contact.community': 'Únete a nuestra comunidad de +500 profesionales AWS',
             'contact.joinGroup': 'Unirse al Grupo',
+            'contact.form.name': 'Nombre',
+            'contact.form.email': 'Email',
+            'contact.form.subject': 'Asunto',
+            'contact.form.message': 'Mensaje',
+            'contact.form.send': 'Enviar Mensaje',
+            'contact.form.sending': 'Enviando...',
+            'contact.form.success': '¡Mensaje enviado! Te responderé pronto.',
+            'contact.form.error': 'Error al enviar. Por favor intenta de nuevo.',
             'footer.rights': '© 2025 Hector Martinez. Todos los derechos reservados.'
         },
         en: {
@@ -107,6 +115,14 @@ document.addEventListener('DOMContentLoaded', function() {
             'contact.location': 'Location',
             'contact.community': 'Join our community of 500+ AWS professionals',
             'contact.joinGroup': 'Join the Group',
+            'contact.form.name': 'Name',
+            'contact.form.email': 'Email',
+            'contact.form.subject': 'Subject',
+            'contact.form.message': 'Message',
+            'contact.form.send': 'Send Message',
+            'contact.form.sending': 'Sending...',
+            'contact.form.success': 'Message sent! I\'ll get back to you soon.',
+            'contact.form.error': 'Failed to send. Please try again.',
             'footer.rights': '© 2025 Hector Martinez. All rights reserved.'
         }
     };
@@ -349,6 +365,65 @@ document.addEventListener('DOMContentLoaded', function() {
 
             requestAnimationFrame(animation);
         };
+    }
+
+    // ===== CONTACT FORM HANDLER =====
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    const API_ENDPOINT = 'https://t648u0dutd.execute-api.us-east-1.amazonaws.com/dev/contact';
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = contactForm.querySelector('.btn-submit');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            const currentLang = document.documentElement.getAttribute('lang') || 'es';
+
+            // Show loading state
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'flex';
+            submitBtn.disabled = true;
+            formMessage.className = 'form-message';
+            formMessage.style.display = 'none';
+
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value
+            };
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    formMessage.className = 'form-message success';
+                    formMessage.textContent = translations[currentLang]['contact.form.success'];
+                    contactForm.reset();
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Contact form error:', error);
+                formMessage.className = 'form-message error';
+                formMessage.textContent = translations[currentLang]['contact.form.error'];
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
     }
 
     console.log('Sitio cargado correctamente');

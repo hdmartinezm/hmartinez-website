@@ -430,6 +430,35 @@
 							</div>
 						</div>
 
+						<div class="contact-form-container">
+							<form id="contactForm" class="contact-form">
+								<div class="form-group">
+									<label for="contactName" data-i18n="contact.form.name">Nombre</label>
+									<input type="text" id="contactName" name="name" required placeholder="Tu nombre" data-i18n-placeholder="contact.form.namePlaceholder" />
+								</div>
+								<div class="form-group">
+									<label for="contactEmail" data-i18n="contact.form.email">Email</label>
+									<input type="email" id="contactEmail" name="email" required placeholder="tu@email.com" />
+								</div>
+								<div class="form-group">
+									<label for="contactSubject" data-i18n="contact.form.subject">Asunto</label>
+									<input type="text" id="contactSubject" name="subject" placeholder="¿En qué puedo ayudarte?" data-i18n-placeholder="contact.form.subjectPlaceholder" />
+								</div>
+								<div class="form-group">
+									<label for="contactMessage" data-i18n="contact.form.message">Mensaje</label>
+									<textarea id="contactMessage" name="message" rows="5" required placeholder="Cuéntame sobre tu proyecto..." data-i18n-placeholder="contact.form.messagePlaceholder"></textarea>
+								</div>
+								<button type="submit" class="btn-primary btn-submit">
+									<span class="btn-text" data-i18n="contact.form.send">Enviar Mensaje</span>
+									<span class="btn-loading" style="display: none;">
+										<i data-lucide="loader-2" class="spin"></i>
+										<span data-i18n="contact.form.sending">Enviando...</span>
+									</span>
+								</button>
+								<div id="formMessage" class="form-message"></div>
+							</form>
+						</div>
+
 						<div class="contact-cta">
 							<div class="cta-card">
 								<h3>AWS User Group Monterrey</h3>
