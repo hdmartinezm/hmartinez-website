@@ -131,6 +131,43 @@
   height: 18px;
 }
 
+.video-event {
+  font-size: 0.85rem;
+  color: var(--accent-aws);
+  font-weight: 500;
+}
+
+.video-speakers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.video-speakers svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-primary);
+}
+
+/* Featured video card */
+.video-card.featured {
+  border-color: var(--accent-primary);
+  position: relative;
+}
+
+.video-card.featured::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+}
+
 .video-title {
   font-size: 1.25rem;
   font-weight: 700;
