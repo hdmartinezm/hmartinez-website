@@ -13,7 +13,7 @@ provider:
     STRIPE_SECRET_KEY: ${env:STRIPE_SECRET_KEY, ''}
     STRIPE_WEBHOOK_SECRET: ${env:STRIPE_WEBHOOK_SECRET, ''}
     # Contact Form
-    CONTACT_EMAIL: ${env:CONTACT_EMAIL, 'hector@hmartinez.info'}
+    CONTACT_EMAIL: ${env:CONTACT_EMAIL, 'hector.martinez.telecom@gmail.com'}
   iam:
     role:
       statements:

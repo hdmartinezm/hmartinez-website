@@ -46,7 +46,7 @@ module.exports.sendEmail = async (event) => {
       };
     }
 
-    const toEmail = process.env.CONTACT_EMAIL || 'hector@hmartinez.info';
+    const toEmail = process.env.CONTACT_EMAIL || 'hector.martinez.telecom@gmail.com';
     const emailSubject = subject || `Nuevo mensaje de contacto de ${name}`;
 
     const emailParams = {
