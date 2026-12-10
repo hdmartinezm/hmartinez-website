@@ -431,52 +431,162 @@ section {
   margin-bottom: 1.5rem;
 }
 
-/* ===== CERTIFICACIONES GRID ===== */
-.certifications-grid {
+/* ===== AWS BADGES GRID ===== */
+.aws-badges-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
   margin-top: 3rem;
 }
 
-.cert-card {
+.aws-badge {
   background: var(--bg-card);
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: var(--border-radius);
-  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   transition: var(--transition);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
 }
 
-.cert-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-soft);
+.aws-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-aws);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.aws-badge:hover::before {
+  opacity: 1;
+}
+
+.aws-badge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 153, 0, 0.15);
+  border-color: var(--accent-aws);
+}
+
+.aws-badge.featured {
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 153, 0, 0.08) 100%);
+  border-color: rgba(255, 153, 0, 0.3);
+}
+
+.aws-badge.featured::before {
+  opacity: 1;
+}
+
+.aws-badge.instructor {
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 255, 0.08) 100%);
+}
+
+.aws-badge.instructor::before {
+  background: var(--accent-primary);
+}
+
+.aws-badge.instructor:hover {
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
   border-color: var(--accent-primary);
 }
 
-.cert-icon {
-  margin-bottom: 1rem;
+.badge-icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
-.cert-icon svg {
-  width: 48px;
-  height: 48px;
-  stroke: var(--accent-primary);
-  stroke-width: 1.5;
+.badge-icon svg {
+  width: 100%;
+  height: 100%;
+  color: var(--accent-aws);
 }
 
-.cert-card h3 {
-  font-size: 1.25rem;
+.aws-badge.instructor .badge-icon svg {
+  color: var(--accent-primary);
+}
+
+.badge-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge-label {
+  display: inline-block;
+  font-size: 0.7rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-aws);
+  margin-bottom: 0.25rem;
+}
+
+.aws-badge.instructor .badge-label {
+  color: var(--accent-primary);
+}
+
+.badge-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.badge-level {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-aws);
+  background: rgba(255, 153, 0, 0.15);
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
   margin-bottom: 0.5rem;
 }
 
-.cert-card p {
+.badge-content p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.badge-verified {
+  flex-shrink: 0;
+  color: var(--accent-aws);
+  opacity: 0.7;
+}
+
+.badge-verified svg {
+  width: 20px;
+  height: 20px;
+}
+
+.aws-badge.instructor .badge-verified {
+  color: var(--accent-primary);
+}
+
+/* Light theme overrides for badges */
+[data-theme="light"] .aws-badge {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .aws-badge:hover {
+  box-shadow: 0 8px 30px rgba(255, 153, 0, 0.2);
+}
+
+[data-theme="light"] .aws-badge.instructor:hover {
+  box-shadow: 0 8px 30px rgba(2, 132, 199, 0.2);
 }
 
 /* ===== EXPERIENCE SECTION ===== */
@@ -1109,7 +1219,7 @@ button:focus-visible {
 }
 
 /* Stagger animations for grids */
-.certifications-grid .cert-card,
+.aws-badges-grid .aws-badge,
 .experience-grid .exp-card,
 .talks-grid .talk-card {
   opacity: 0;
@@ -1117,7 +1227,7 @@ button:focus-visible {
   transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
-.certifications-grid .cert-card.visible,
+.aws-badges-grid .aws-badge.visible,
 .experience-grid .exp-card.visible,
 .talks-grid .talk-card.visible {
   opacity: 1;
@@ -1125,13 +1235,13 @@ button:focus-visible {
 }
 
 /* Stagger delays */
-.certifications-grid .cert-card:nth-child(1),
+.aws-badges-grid .aws-badge:nth-child(1),
 .experience-grid .exp-card:nth-child(1),
 .talks-grid .talk-card:nth-child(1) { transition-delay: 0s; }
-.certifications-grid .cert-card:nth-child(2),
+.aws-badges-grid .aws-badge:nth-child(2),
 .experience-grid .exp-card:nth-child(2),
 .talks-grid .talk-card:nth-child(2) { transition-delay: 0.1s; }
-.certifications-grid .cert-card:nth-child(3),
+.aws-badges-grid .aws-badge:nth-child(3),
 .experience-grid .exp-card:nth-child(3),
 .talks-grid .talk-card:nth-child(3) { transition-delay: 0.2s; }
 .experience-grid .exp-card:nth-child(4),
@@ -1248,7 +1358,7 @@ button:focus-visible {
   }
   
   /* Grids móvil */
-  .certifications-grid,
+  .aws-badges-grid,
   .experience-grid,
   .talks-grid {
     grid-template-columns: 1fr;
