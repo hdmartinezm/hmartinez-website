@@ -5,6 +5,7 @@
 
 /* ===== VARIABLES CSS ===== */
 :root {
+  /* Dark theme (default) */
   --bg-primary: #0a0a0a;
   --bg-secondary: #111111;
   --bg-tertiary: #1a1a1a;
@@ -25,6 +26,25 @@
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --container-width: 1200px;
   --section-padding: 120px 0;
+  --nav-blur: 20px;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-hover: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #0284c7;
+  --accent-secondary: #ea580c;
+  --accent-aws: #ff9900;
+  --gradient-primary: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 30px rgba(2, 132, 199, 0.15);
 }
 
 /* ===== RESET Y BASE ===== */
@@ -435,9 +455,17 @@ section {
 }
 
 .cert-icon {
-  font-size: 3rem;
   margin-bottom: 1rem;
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cert-icon svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
 }
 
 .cert-card h3 {
@@ -496,9 +524,16 @@ section {
 }
 
 .exp-icon {
-  font-size: 2.5rem;
   margin-bottom: 1rem;
-  display: block;
+  display: flex;
+  align-items: center;
+}
+
+.exp-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
 }
 
 .exp-card h3 {
@@ -635,9 +670,17 @@ section {
 }
 
 .method-icon {
-  font-size: 1.5rem;
   width: 40px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.method-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
 }
 
 .method-info {
@@ -719,9 +762,16 @@ section {
   background: var(--bg-card);
   border-radius: 50%;
   text-decoration: none;
-  font-size: 1.2rem;
   transition: var(--transition);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-links a svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  transition: var(--transition);
 }
 
 .social-links a:hover {
@@ -730,23 +780,229 @@ section {
   transform: translateY(-2px);
 }
 
+.social-links a:hover svg {
+  stroke: var(--bg-primary);
+}
+
+/* ===== ACCESIBILIDAD ===== */
+/* Focus states para navegación por teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-outline:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-glow);
+}
+
+.nav-desktop a:focus-visible,
+.nav-mobile a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-left: 1rem;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover svg {
+  stroke: var(--accent-primary);
+}
+
+/* Hide/show icons based on theme */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animations for grids */
+.certifications-grid .cert-card,
+.experience-grid .exp-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.certifications-grid .cert-card.visible,
+.experience-grid .exp-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.certifications-grid .cert-card:nth-child(1),
+.experience-grid .exp-card:nth-child(1) { transition-delay: 0s; }
+.certifications-grid .cert-card:nth-child(2),
+.experience-grid .exp-card:nth-child(2) { transition-delay: 0.1s; }
+.certifications-grid .cert-card:nth-child(3),
+.experience-grid .exp-card:nth-child(3) { transition-delay: 0.2s; }
+.experience-grid .exp-card:nth-child(4) { transition-delay: 0.3s; }
+
+/* ===== ENHANCED GLASS NAV ===== */
+.header-minimal.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .header-minimal {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .header-minimal.scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Light theme specific overrides */
+[data-theme="light"] .nav-mobile {
+  background: var(--bg-secondary);
+  border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-mobile a {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .menu-toggle span {
+  background: var(--text-primary);
+}
+
+[data-theme="light"] .cert-card,
+[data-theme="light"] .exp-card,
+[data-theme="light"] .contact-method,
+[data-theme="light"] .cta-card,
+[data-theme="light"] .builder-highlight {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .cert-card:hover,
+[data-theme="light"] .exp-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .exp-tags span {
+  background: rgba(2, 132, 199, 0.1);
+}
+
+[data-theme="light"] .badge {
+  background: rgba(255, 153, 0, 0.15);
+}
+
+[data-theme="light"] .social-links a {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .footer-minimal {
+  border-top-color: rgba(0, 0, 0, 0.1);
+}
+
 /* ===== RESPONSIVE ===== */
 @media screen and (max-width: 768px) {
   :root {
     --section-padding: 80px 0;
   }
-  
+
   .container {
     padding: 0 1rem;
   }
-  
+
   /* Header móvil */
   .nav-desktop {
     display: none;
   }
-  
+
   .menu-toggle {
     display: flex;
+  }
+
+  .header-content {
+    gap: 0.5rem;
+  }
+
+  .theme-toggle {
+    margin-left: 0.5rem;
+    width: 36px;
+    height: 36px;
   }
   
   /* Hero móvil */

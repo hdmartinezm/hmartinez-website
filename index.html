@@ -36,6 +36,9 @@
 		
 		<!-- CSS Minimalista -->
 		<link rel="stylesheet" href="assets/css/minimalista.css" />
+
+		<!-- Lucide Icons -->
+		<script src="https://unpkg.com/lucide@latest"></script>
 		
 		<!-- Schema.org structured data -->
 		<script type="application/ld+json">
@@ -94,6 +97,12 @@
 						<a href="/servicios/" class="nav-services">Servicios</a>
 						<a href="#contact">Contacto</a>
 					</nav>
+
+					<!-- Theme Toggle -->
+					<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+						<i data-lucide="sun" class="icon-sun"></i>
+						<i data-lucide="moon" class="icon-moon"></i>
+					</button>
 					
 					<!-- Menu Hamburger Móvil -->
 					<button class="menu-toggle" id="menuToggle">
@@ -159,7 +168,7 @@
 						
 						<div class="hero-image">
 							<div class="image-container">
-								<img src="images/pic10.jpg" alt="Hector Martinez - Solutions Architect AWS" />
+								<img src="images/pic10.jpg" alt="Hector Martinez - Solutions Architect AWS" loading="eager" fetchpriority="high" />
 								<div class="image-overlay"></div>
 							</div>
 						</div>
@@ -168,7 +177,7 @@
 			</section>
 
 			<!-- About Section Concisa -->
-			<section id="about" class="about-section">
+			<section id="about" class="about-section animate-on-scroll">
 				<div class="container">
 					<div class="section-header">
 						<h2>Sobre Mí</h2>
@@ -191,17 +200,17 @@
 						<!-- Certificaciones Cards -->
 						<div class="certifications-grid">
 							<div class="cert-card">
-								<div class="cert-icon">☁️</div>
+								<div class="cert-icon"><i data-lucide="cloud"></i></div>
 								<h3>Cloud Practitioner</h3>
 								<p>Fundamentos sólidos en AWS</p>
 							</div>
 							<div class="cert-card">
-								<div class="cert-icon">🏗️</div>
+								<div class="cert-icon"><i data-lucide="building-2"></i></div>
 								<h3>Solutions Architect</h3>
 								<p>Diseño de arquitecturas escalables</p>
 							</div>
 							<div class="cert-card">
-								<div class="cert-icon">🎓</div>
+								<div class="cert-icon"><i data-lucide="graduation-cap"></i></div>
 								<h3>Re/Start Instructor</h3>
 								<p>Formación de nuevos talentos</p>
 							</div>
@@ -211,7 +220,7 @@
 			</section>
 
 			<!-- Experience Section Visual -->
-			<section id="experience" class="experience-section">
+			<section id="experience" class="experience-section animate-on-scroll">
 				<div class="container">
 					<div class="section-header">
 						<h2>Experiencia</h2>
@@ -220,7 +229,7 @@
 					
 					<div class="experience-grid">
 						<div class="exp-card featured">
-							<div class="exp-icon">🚀</div>
+							<div class="exp-icon"><i data-lucide="rocket"></i></div>
 							<h3>Cloud EMx</h3>
 							<p>Producto innovador para servicios administrados en la nube</p>
 							<div class="exp-tags">
@@ -230,7 +239,7 @@
 						</div>
 						
 						<div class="exp-card">
-							<div class="exp-icon">🏆</div>
+							<div class="exp-icon"><i data-lucide="trophy"></i></div>
 							<h3>AWS User Group MTY</h3>
 							<p>Co-Líder de la comunidad tech más activa del norte</p>
 							<div class="exp-tags">
@@ -240,7 +249,7 @@
 						</div>
 						
 						<div class="exp-card">
-							<div class="exp-icon">🎤</div>
+							<div class="exp-icon"><i data-lucide="mic"></i></div>
 							<h3>Speaker Internacional</h3>
 							<p>Ponencias en eventos nacionales e internacionales</p>
 							<div class="exp-tags">
@@ -250,7 +259,7 @@
 						</div>
 						
 						<div class="exp-card">
-							<div class="exp-icon">🏗️</div>
+							<div class="exp-icon"><i data-lucide="hammer"></i></div>
 							<h3>AWS Builder Center</h3>
 							<p>Miembro activo compartiendo conocimiento</p>
 							<div class="exp-tags">
@@ -281,7 +290,7 @@
 			</section>
 
 			<!-- Contact Section Elegante -->
-			<section id="contact" class="contact-section">
+			<section id="contact" class="contact-section animate-on-scroll">
 				<div class="container">
 					<div class="contact-content">
 						<div class="contact-info">
@@ -293,7 +302,7 @@
 							
 							<div class="contact-methods">
 								<a href="mailto:hector@hmartinez.info" class="contact-method">
-									<div class="method-icon">📧</div>
+									<div class="method-icon"><i data-lucide="mail"></i></div>
 									<div class="method-info">
 										<span class="method-label">Email</span>
 										<span class="method-value">hector@hmartinez.info</span>
@@ -301,7 +310,7 @@
 								</a>
 								
 								<a href="https://www.linkedin.com/in/hdmartinez/" class="contact-method" target="_blank">
-									<div class="method-icon">💼</div>
+									<div class="method-icon"><i data-lucide="linkedin"></i></div>
 									<div class="method-info">
 										<span class="method-label">LinkedIn</span>
 										<span class="method-value">hdmartinez</span>
@@ -309,7 +318,7 @@
 								</a>
 								
 								<div class="contact-method">
-									<div class="method-icon">📍</div>
+									<div class="method-icon"><i data-lucide="map-pin"></i></div>
 									<div class="method-info">
 										<span class="method-label">Ubicación</span>
 										<span class="method-value">Monterrey, México</span>
@@ -339,9 +348,9 @@
 				<div class="footer-content">
 					<p>&copy; 2025 Hector Martinez. Todos los derechos reservados.</p>
 					<div class="social-links">
-						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank">💼</a>
-						<a href="https://www.instagram.com/hmartinez.info/" target="_blank">📷</a>
-						<a href="https://builder.aws.com/community/@hectormtz" target="_blank">🏗️</a>
+						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+						<a href="https://www.instagram.com/hmartinez.info/" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+						<a href="https://builder.aws.com/community/@hectormtz" target="_blank" aria-label="AWS Builder"><i data-lucide="hammer"></i></a>
 					</div>
 				</div>
 			</div>
@@ -349,6 +358,10 @@
 
 		<!-- Scripts -->
 		<script src="assets/js/minimalista.js"></script>
+		<script>
+			// Inicializar iconos Lucide
+			lucide.createIcons();
+		</script>
 
 	</body>
 </html>
