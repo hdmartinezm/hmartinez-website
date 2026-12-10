@@ -11,6 +11,131 @@ document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('.nav-mobile a, .nav-desktop a');
     const header = document.querySelector('.header-minimal');
     const themeToggle = document.getElementById('themeToggle');
+    const langToggle = document.getElementById('langToggle');
+
+    // ===== TRANSLATIONS =====
+    const translations = {
+        es: {
+            'hero.greeting': 'Hola, soy',
+            'nav.home': 'Inicio',
+            'nav.about': 'Sobre Mí',
+            'nav.experience': 'Experiencia',
+            'nav.talks': 'Talks',
+            'nav.services': 'Servicios',
+            'nav.contact': 'Contacto',
+            'hero.description': 'Transformo ideas en infraestructuras escalables y seguras en la nube. Con más de 10 años de experiencia, ayudo a empresas a adoptar AWS y optimizar sus operaciones digitales.',
+            'hero.years': 'Años',
+            'hero.certifications': 'Certificaciones',
+            'hero.projects': 'Proyectos',
+            'hero.cta.services': 'Ver Servicios',
+            'hero.cta.connect': 'Conectar',
+            'about.title': 'Sobre Mí',
+            'about.subtitle': 'Apasionado por la tecnología y la transformación digital',
+            'about.text1': 'Como Product Development Manager en Escala24x7, lidero el desarrollo de Cloud EMx, optimizando procesos y reduciendo costos para nuestros clientes. También soy instructor AWS Re/Start y Co-Líder del AWS User Group Monterrey.',
+            'about.text2': 'Mi pasión es ayudar a empresas y profesionales a aprovechar el poder de la nube para crear soluciones innovadoras y escalables.',
+            'about.cert1': 'Fundamentos sólidos en AWS',
+            'about.cert2': 'Diseño de arquitecturas escalables',
+            'about.cert3': 'Formación de nuevos talentos',
+            'exp.title': 'Experiencia',
+            'exp.subtitle': 'Proyectos y logros destacados',
+            'exp.emx': 'Producto innovador para servicios administrados en la nube',
+            'exp.usergroup': 'Co-Líder de la comunidad tech más activa del norte',
+            'exp.speaker': 'Speaker Internacional',
+            'exp.speakerDesc': 'Ponencias en eventos nacionales e internacionales',
+            'exp.builder': 'Miembro activo compartiendo conocimiento',
+            'exp.viewProfile': 'Ver Perfil Builder',
+            'talks.title': 'Conferencias & Talks',
+            'talks.subtitle': 'Compartiendo conocimiento en eventos y comunidades',
+            'talks.conference': 'Conferencia',
+            'talks.talk1': 'Arquitecturas serverless escalables para startups en AWS',
+            'talks.talk2': 'Introducción a Well-Architected Framework y mejores prácticas',
+            'talks.talk3': 'Formando la próxima generación de profesionales cloud',
+            'talks.talk4': 'Optimización de costos en AWS: estrategias prácticas',
+            'talks.cta': '¿Interesado en que participe como speaker en tu evento?',
+            'talks.ctaBtn': 'Contáctame',
+            'contact.title': '¿Listo para transformar tu infraestructura?',
+            'contact.subtitle': 'Conectemos y exploremos cómo puedo ayudarte a optimizar tu arquitectura en la nube y acelerar tu transformación digital.',
+            'contact.location': 'Ubicación',
+            'contact.community': 'Únete a nuestra comunidad de +500 profesionales AWS',
+            'contact.joinGroup': 'Unirse al Grupo',
+            'footer.rights': '© 2025 Hector Martinez. Todos los derechos reservados.'
+        },
+        en: {
+            'hero.greeting': 'Hi, I\'m',
+            'nav.home': 'Home',
+            'nav.about': 'About',
+            'nav.experience': 'Experience',
+            'nav.talks': 'Talks',
+            'nav.services': 'Services',
+            'nav.contact': 'Contact',
+            'hero.description': 'I transform ideas into scalable and secure cloud infrastructures. With over 10 years of experience, I help companies adopt AWS and optimize their digital operations.',
+            'hero.years': 'Years',
+            'hero.certifications': 'Certifications',
+            'hero.projects': 'Projects',
+            'hero.cta.services': 'View Services',
+            'hero.cta.connect': 'Connect',
+            'about.title': 'About Me',
+            'about.subtitle': 'Passionate about technology and digital transformation',
+            'about.text1': 'As Product Development Manager at Escala24x7, I lead the development of Cloud EMx, optimizing processes and reducing costs for our clients. I am also an AWS Re/Start instructor and Co-Leader of AWS User Group Monterrey.',
+            'about.text2': 'My passion is helping companies and professionals leverage the power of the cloud to create innovative and scalable solutions.',
+            'about.cert1': 'Solid AWS fundamentals',
+            'about.cert2': 'Scalable architecture design',
+            'about.cert3': 'Training new talent',
+            'exp.title': 'Experience',
+            'exp.subtitle': 'Featured projects and achievements',
+            'exp.emx': 'Innovative product for managed cloud services',
+            'exp.usergroup': 'Co-Leader of the most active tech community in the north',
+            'exp.speaker': 'International Speaker',
+            'exp.speakerDesc': 'Presentations at national and international events',
+            'exp.builder': 'Active member sharing knowledge',
+            'exp.viewProfile': 'View Builder Profile',
+            'talks.title': 'Conferences & Talks',
+            'talks.subtitle': 'Sharing knowledge at events and communities',
+            'talks.conference': 'Conference',
+            'talks.talk1': 'Scalable serverless architectures for startups on AWS',
+            'talks.talk2': 'Introduction to Well-Architected Framework and best practices',
+            'talks.talk3': 'Training the next generation of cloud professionals',
+            'talks.talk4': 'AWS cost optimization: practical strategies',
+            'talks.cta': 'Interested in having me speak at your event?',
+            'talks.ctaBtn': 'Contact Me',
+            'contact.title': 'Ready to transform your infrastructure?',
+            'contact.subtitle': 'Let us connect and explore how I can help you optimize your cloud architecture and accelerate your digital transformation.',
+            'contact.location': 'Location',
+            'contact.community': 'Join our community of 500+ AWS professionals',
+            'contact.joinGroup': 'Join the Group',
+            'footer.rights': '© 2025 Hector Martinez. All rights reserved.'
+        }
+    };
+
+    // ===== LANGUAGE TOGGLE =====
+    function initLanguage() {
+        const savedLang = localStorage.getItem('language') || 'es';
+        setLanguage(savedLang);
+    }
+
+    function setLanguage(lang) {
+        document.documentElement.setAttribute('lang', lang);
+        localStorage.setItem('language', lang);
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+    }
+
+    function toggleLanguage() {
+        const currentLang = document.documentElement.getAttribute('lang') || 'es';
+        const newLang = currentLang === 'es' ? 'en' : 'es';
+        setLanguage(newLang);
+    }
+
+    initLanguage();
+
+    if (langToggle) {
+        langToggle.addEventListener('click', toggleLanguage);
+    }
 
     // ===== THEME TOGGLE =====
     function initTheme() {

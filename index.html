@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 	<head>
 		<title>Hector Martinez - Solutions Architect AWS | Product Development Manager</title>
 		<meta charset="utf-8" />
@@ -91,13 +91,19 @@
 					
 					<!-- Navegación Desktop -->
 					<nav class="nav-desktop">
-						<a href="#home">Inicio</a>
-						<a href="#about">Sobre Mí</a>
-						<a href="#experience">Experiencia</a>
-						<a href="#talks">Talks</a>
-						<a href="/servicios/" class="nav-services">Servicios</a>
-						<a href="#contact">Contacto</a>
+						<a href="#home" data-i18n="nav.home">Inicio</a>
+						<a href="#about" data-i18n="nav.about">Sobre Mí</a>
+						<a href="#experience" data-i18n="nav.experience">Experiencia</a>
+						<a href="#talks" data-i18n="nav.talks">Talks</a>
+						<a href="/servicios/" class="nav-services" data-i18n="nav.services">Servicios</a>
+						<a href="#contact" data-i18n="nav.contact">Contacto</a>
 					</nav>
+
+					<!-- Language Toggle -->
+					<button class="lang-toggle" id="langToggle" aria-label="Change language">
+						<span class="lang-es">ES</span>
+						<span class="lang-en">EN</span>
+					</button>
 
 					<!-- Theme Toggle -->
 					<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
@@ -116,12 +122,12 @@
 			
 			<!-- Navegación Móvil -->
 			<nav class="nav-mobile" id="navMobile">
-				<a href="#home" onclick="closeMenu()">Inicio</a>
-				<a href="#about" onclick="closeMenu()">Sobre Mí</a>
-				<a href="#experience" onclick="closeMenu()">Experiencia</a>
-				<a href="#talks" onclick="closeMenu()">Talks</a>
-				<a href="/servicios/" class="nav-services" onclick="closeMenu()">Servicios</a>
-				<a href="#contact" onclick="closeMenu()">Contacto</a>
+				<a href="#home" onclick="closeMenu()" data-i18n="nav.home">Inicio</a>
+				<a href="#about" onclick="closeMenu()" data-i18n="nav.about">Sobre Mí</a>
+				<a href="#experience" onclick="closeMenu()" data-i18n="nav.experience">Experiencia</a>
+				<a href="#talks" onclick="closeMenu()" data-i18n="nav.talks">Talks</a>
+				<a href="/servicios/" class="nav-services" onclick="closeMenu()" data-i18n="nav.services">Servicios</a>
+				<a href="#contact" onclick="closeMenu()" data-i18n="nav.contact">Contacto</a>
 			</nav>
 		</header>
 
@@ -134,37 +140,37 @@
 					<div class="hero-content">
 						<div class="hero-text">
 							<h1 class="hero-title">
-								Hola, soy <span class="highlight">Hector Martinez</span>
+								<span data-i18n="hero.greeting">Hola, soy</span> <span class="highlight">Hector Martinez</span>
 							</h1>
 							<p class="hero-subtitle">
 								Solutions Architect AWS • Product Development Manager
 							</p>
-							<p class="hero-description">
-								Transformo ideas en infraestructuras escalables y seguras en la nube. 
-								Con más de 10 años de experiencia, ayudo a empresas a adoptar AWS 
+							<p class="hero-description" data-i18n="hero.description">
+								Transformo ideas en infraestructuras escalables y seguras en la nube.
+								Con más de 10 años de experiencia, ayudo a empresas a adoptar AWS
 								y optimizar sus operaciones digitales.
 							</p>
-							
+
 							<!-- Stats Rápidas -->
 							<div class="hero-stats">
 								<div class="stat">
 									<span class="stat-number">10+</span>
-									<span class="stat-label">Años</span>
+									<span class="stat-label" data-i18n="hero.years">Años</span>
 								</div>
 								<div class="stat">
 									<span class="stat-number">3</span>
-									<span class="stat-label">Certificaciones</span>
+									<span class="stat-label" data-i18n="hero.certifications">Certificaciones</span>
 								</div>
 								<div class="stat">
 									<span class="stat-number">100+</span>
-									<span class="stat-label">Proyectos</span>
+									<span class="stat-label" data-i18n="hero.projects">Proyectos</span>
 								</div>
 							</div>
-							
+
 							<!-- Call to Actions -->
 							<div class="hero-actions">
-								<a href="/servicios/" class="btn-primary">Ver Servicios</a>
-								<a href="#contact" class="btn-secondary">Conectar</a>
+								<a href="/servicios/" class="btn-primary" data-i18n="hero.cta.services">Ver Servicios</a>
+								<a href="#contact" class="btn-secondary" data-i18n="hero.cta.connect">Conectar</a>
 							</div>
 						</div>
 						
@@ -182,39 +188,39 @@
 			<section id="about" class="about-section animate-on-scroll">
 				<div class="container">
 					<div class="section-header">
-						<h2>Sobre Mí</h2>
-						<p>Apasionado por la tecnología y la transformación digital</p>
+						<h2 data-i18n="about.title">Sobre Mí</h2>
+						<p data-i18n="about.subtitle">Apasionado por la tecnología y la transformación digital</p>
 					</div>
-					
+
 					<div class="about-content">
 						<div class="about-text">
-							<p>
-								Como Product Development Manager en Escala24x7, lidero el desarrollo de Cloud EMx, 
-								optimizando procesos y reduciendo costos para nuestros clientes. También soy instructor 
+							<p data-i18n="about.text1">
+								Como Product Development Manager en Escala24x7, lidero el desarrollo de Cloud EMx,
+								optimizando procesos y reduciendo costos para nuestros clientes. También soy instructor
 								AWS Re/Start y Co-Líder del AWS User Group Monterrey.
 							</p>
-							<p>
-								Mi pasión es ayudar a empresas y profesionales a aprovechar el poder de la nube 
+							<p data-i18n="about.text2">
+								Mi pasión es ayudar a empresas y profesionales a aprovechar el poder de la nube
 								para crear soluciones innovadoras y escalables.
 							</p>
 						</div>
-						
+
 						<!-- Certificaciones Cards -->
 						<div class="certifications-grid">
 							<div class="cert-card">
 								<div class="cert-icon"><i data-lucide="cloud"></i></div>
 								<h3>Cloud Practitioner</h3>
-								<p>Fundamentos sólidos en AWS</p>
+								<p data-i18n="about.cert1">Fundamentos sólidos en AWS</p>
 							</div>
 							<div class="cert-card">
 								<div class="cert-icon"><i data-lucide="building-2"></i></div>
 								<h3>Solutions Architect</h3>
-								<p>Diseño de arquitecturas escalables</p>
+								<p data-i18n="about.cert2">Diseño de arquitecturas escalables</p>
 							</div>
 							<div class="cert-card">
 								<div class="cert-icon"><i data-lucide="graduation-cap"></i></div>
 								<h3>Re/Start Instructor</h3>
-								<p>Formación de nuevos talentos</p>
+								<p data-i18n="about.cert3">Formación de nuevos talentos</p>
 							</div>
 						</div>
 					</div>
@@ -225,59 +231,59 @@
 			<section id="experience" class="experience-section animate-on-scroll">
 				<div class="container">
 					<div class="section-header">
-						<h2>Experiencia</h2>
-						<p>Proyectos y logros destacados</p>
+						<h2 data-i18n="exp.title">Experiencia</h2>
+						<p data-i18n="exp.subtitle">Proyectos y logros destacados</p>
 					</div>
-					
+
 					<div class="experience-grid">
 						<div class="exp-card featured">
 							<div class="exp-icon"><i data-lucide="rocket"></i></div>
 							<h3>Cloud EMx</h3>
-							<p>Producto innovador para servicios administrados en la nube</p>
+							<p data-i18n="exp.emx">Producto innovador para servicios administrados en la nube</p>
 							<div class="exp-tags">
 								<span>Product Management</span>
 								<span>AWS</span>
 							</div>
 						</div>
-						
+
 						<div class="exp-card">
 							<div class="exp-icon"><i data-lucide="trophy"></i></div>
 							<h3>AWS User Group MTY</h3>
-							<p>Co-Líder de la comunidad tech más activa del norte</p>
+							<p data-i18n="exp.usergroup">Co-Líder de la comunidad tech más activa del norte</p>
 							<div class="exp-tags">
 								<span>Community</span>
 								<span>Leadership</span>
 							</div>
 						</div>
-						
+
 						<div class="exp-card">
 							<div class="exp-icon"><i data-lucide="mic"></i></div>
-							<h3>Speaker Internacional</h3>
-							<p>Ponencias en eventos nacionales e internacionales</p>
+							<h3 data-i18n="exp.speaker">Speaker Internacional</h3>
+							<p data-i18n="exp.speakerDesc">Ponencias en eventos nacionales e internacionales</p>
 							<div class="exp-tags">
 								<span>Speaking</span>
 								<span>AWS</span>
 							</div>
 						</div>
-						
+
 						<div class="exp-card">
 							<div class="exp-icon"><i data-lucide="hammer"></i></div>
 							<h3>AWS Builder Center</h3>
-							<p>Miembro activo compartiendo conocimiento</p>
+							<p data-i18n="exp.builder">Miembro activo compartiendo conocimiento</p>
 							<div class="exp-tags">
 								<span>Community</span>
 								<span>Content</span>
 							</div>
 						</div>
 					</div>
-					
+
 					<!-- Builder Center Highlight -->
 					<div class="builder-highlight">
 						<div class="builder-content">
 							<div class="builder-info">
 								<h3>@hectormtz</h3>
 								<p>AWS Community Builder & Solutions Architect</p>
-								<a href="https://builder.aws.com/community/@hectormtz" class="btn-outline" target="_blank">
+								<a href="https://builder.aws.com/community/@hectormtz" class="btn-outline" target="_blank" data-i18n="exp.viewProfile">
 									Ver Perfil Builder
 								</a>
 							</div>
@@ -295,19 +301,19 @@
 			<section id="talks" class="talks-section animate-on-scroll">
 				<div class="container">
 					<div class="section-header">
-						<h2>Conferencias & Talks</h2>
-						<p>Compartiendo conocimiento en eventos y comunidades</p>
+						<h2 data-i18n="talks.title">Conferencias & Talks</h2>
+						<p data-i18n="talks.subtitle">Compartiendo conocimiento en eventos y comunidades</p>
 					</div>
 
 					<div class="talks-grid">
 						<!-- Talk 1 -->
 						<article class="talk-card">
 							<div class="talk-meta">
-								<span class="talk-type conference"><i data-lucide="presentation"></i> Conferencia</span>
+								<span class="talk-type conference"><i data-lucide="presentation"></i> <span data-i18n="talks.conference">Conferencia</span></span>
 								<span class="talk-date"><i data-lucide="calendar"></i> 2024</span>
 							</div>
 							<h3 class="talk-title">AWS Community Day México</h3>
-							<p class="talk-description">Arquitecturas serverless escalables para startups en AWS</p>
+							<p class="talk-description" data-i18n="talks.talk1">Arquitecturas serverless escalables para startups en AWS</p>
 							<div class="talk-tags">
 								<span>AWS</span>
 								<span>Serverless</span>
@@ -322,7 +328,7 @@
 								<span class="talk-date"><i data-lucide="calendar"></i> 2024</span>
 							</div>
 							<h3 class="talk-title">AWS User Group Monterrey</h3>
-							<p class="talk-description">Introducción a Well-Architected Framework y mejores prácticas</p>
+							<p class="talk-description" data-i18n="talks.talk2">Introducción a Well-Architected Framework y mejores prácticas</p>
 							<div class="talk-tags">
 								<span>AWS</span>
 								<span>Well-Architected</span>
@@ -332,11 +338,11 @@
 						<!-- Talk 3 -->
 						<article class="talk-card">
 							<div class="talk-meta">
-								<span class="talk-type conference"><i data-lucide="presentation"></i> Conferencia</span>
+								<span class="talk-type conference"><i data-lucide="presentation"></i> <span data-i18n="talks.conference">Conferencia</span></span>
 								<span class="talk-date"><i data-lucide="calendar"></i> 2023</span>
 							</div>
 							<h3 class="talk-title">AWS Re/Start Program</h3>
-							<p class="talk-description">Formando la próxima generación de profesionales cloud</p>
+							<p class="talk-description" data-i18n="talks.talk3">Formando la próxima generación de profesionales cloud</p>
 							<div class="talk-tags">
 								<span>AWS</span>
 								<span>Education</span>
@@ -351,7 +357,7 @@
 								<span class="talk-date"><i data-lucide="calendar"></i> 2023</span>
 							</div>
 							<h3 class="talk-title">Cloud del Norte</h3>
-							<p class="talk-description">Optimización de costos en AWS: estrategias prácticas</p>
+							<p class="talk-description" data-i18n="talks.talk4">Optimización de costos en AWS: estrategias prácticas</p>
 							<div class="talk-tags">
 								<span>AWS</span>
 								<span>FinOps</span>
@@ -362,8 +368,8 @@
 
 					<!-- CTA para más talks -->
 					<div class="talks-cta">
-						<p>¿Interesado en que participe como speaker en tu evento?</p>
-						<a href="#contact" class="btn-outline">Contáctame</a>
+						<p data-i18n="talks.cta">¿Interesado en que participe como speaker en tu evento?</p>
+						<a href="#contact" class="btn-outline" data-i18n="talks.ctaBtn">Contáctame</a>
 					</div>
 				</div>
 			</section>
@@ -373,12 +379,12 @@
 				<div class="container">
 					<div class="contact-content">
 						<div class="contact-info">
-							<h2>¿Listo para transformar tu infraestructura?</h2>
-							<p>
-								Conectemos y exploremos cómo puedo ayudarte a optimizar 
+							<h2 data-i18n="contact.title">¿Listo para transformar tu infraestructura?</h2>
+							<p data-i18n="contact.subtitle">
+								Conectemos y exploremos cómo puedo ayudarte a optimizar
 								tu arquitectura en la nube y acelerar tu transformación digital.
 							</p>
-							
+
 							<div class="contact-methods">
 								<a href="mailto:hector@hmartinez.info" class="contact-method">
 									<div class="method-icon"><i data-lucide="mail"></i></div>
@@ -387,7 +393,7 @@
 										<span class="method-value">hector@hmartinez.info</span>
 									</div>
 								</a>
-								
+
 								<a href="https://www.linkedin.com/in/hdmartinez/" class="contact-method" target="_blank">
 									<div class="method-icon"><i data-lucide="linkedin"></i></div>
 									<div class="method-info">
@@ -395,22 +401,22 @@
 										<span class="method-value">hdmartinez</span>
 									</div>
 								</a>
-								
+
 								<div class="contact-method">
 									<div class="method-icon"><i data-lucide="map-pin"></i></div>
 									<div class="method-info">
-										<span class="method-label">Ubicación</span>
+										<span class="method-label" data-i18n="contact.location">Ubicación</span>
 										<span class="method-value">Monterrey, México</span>
 									</div>
 								</div>
 							</div>
 						</div>
-						
+
 						<div class="contact-cta">
 							<div class="cta-card">
 								<h3>AWS User Group Monterrey</h3>
-								<p>Únete a nuestra comunidad de +500 profesionales AWS</p>
-								<a href="https://www.meetup.com/es-ES/awsugmty" class="btn-primary" target="_blank">
+								<p data-i18n="contact.community">Únete a nuestra comunidad de +500 profesionales AWS</p>
+								<a href="https://www.meetup.com/es-ES/awsugmty" class="btn-primary" target="_blank" data-i18n="contact.joinGroup">
 									Unirse al Grupo
 								</a>
 							</div>
@@ -425,7 +431,7 @@
 		<footer class="footer-minimal">
 			<div class="container">
 				<div class="footer-content">
-					<p>&copy; 2025 Hector Martinez. Todos los derechos reservados.</p>
+					<p><span data-i18n="footer.rights">&copy; 2025 Hector Martinez. Todos los derechos reservados.</span></p>
 					<div class="social-links">
 						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
 						<a href="https://www.instagram.com/hmartinez.info/" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
