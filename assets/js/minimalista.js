@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
             'nav.experience': 'Experiencia',
             'nav.talks': 'Talks',
             'nav.services': 'Servicios',
+            'nav.videos': 'Videos',
             'nav.contact': 'Contacto',
             'hero.description': 'Transformo ideas en infraestructuras escalables y seguras en la nube. Con más de 10 años de experiencia, ayudo a empresas a adoptar AWS y optimizar sus operaciones digitales.',
             'hero.years': 'Años',
@@ -68,6 +69,13 @@ document.addEventListener('DOMContentLoaded', function() {
             'contact.form.sending': 'Enviando...',
             'contact.form.success': '¡Mensaje enviado! Te responderé pronto.',
             'contact.form.error': 'Error al enviar. Por favor intenta de nuevo.',
+            'videos.title': 'Videos',
+            'videos.subtitle': 'Tutoriales, conferencias y contenido sobre AWS y Cloud Computing',
+            'videos.video1.desc': 'Presentación en AWS Community Day México sobre arquitecturas cloud y mejores prácticas.',
+            'videos.video2.desc': 'Sesión del AWS User Group Monterrey sobre servicios y soluciones AWS.',
+            'videos.watch': 'Ver Video',
+            'videos.more': '¿Quieres ver más contenido?',
+            'videos.subscribe': 'Suscríbete al Canal',
             'footer.rights': '© 2025 Hector Martinez. Todos los derechos reservados.'
         },
         en: {
@@ -77,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
             'nav.experience': 'Experience',
             'nav.talks': 'Talks',
             'nav.services': 'Services',
+            'nav.videos': 'Videos',
             'nav.contact': 'Contact',
             'hero.description': 'I transform ideas into scalable and secure cloud infrastructures. With over 10 years of experience, I help companies adopt AWS and optimize their digital operations.',
             'hero.years': 'Years',
@@ -123,6 +132,13 @@ document.addEventListener('DOMContentLoaded', function() {
             'contact.form.sending': 'Sending...',
             'contact.form.success': 'Message sent! I\'ll get back to you soon.',
             'contact.form.error': 'Failed to send. Please try again.',
+            'videos.title': 'Videos',
+            'videos.subtitle': 'Tutorials, conferences and content about AWS and Cloud Computing',
+            'videos.video1.desc': 'Presentation at AWS Community Day Mexico about cloud architectures and best practices.',
+            'videos.video2.desc': 'AWS User Group Monterrey session about AWS services and solutions.',
+            'videos.watch': 'Watch Video',
+            'videos.more': 'Want to see more content?',
+            'videos.subscribe': 'Subscribe to Channel',
             'footer.rights': '© 2025 Hector Martinez. All rights reserved.'
         }
     };

@@ -1,0 +1,218 @@
+<!DOCTYPE HTML>
+<html lang="es">
+	<head>
+		<title>Videos - Hector Martinez | AWS Solutions Architect</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Videos y tutoriales sobre AWS, Cloud Computing, arquitecturas serverless y mejores prácticas en la nube por Hector Martinez." />
+		<meta name="keywords" content="AWS, Videos, Tutoriales, Cloud Computing, Serverless, Solutions Architect, Hector Martinez" />
+		<meta name="author" content="Hector Martinez" />
+		<meta name="robots" content="index, follow" />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://hmartinez.info/videos/" />
+		<meta property="og:title" content="Videos - Hector Martinez | AWS Solutions Architect" />
+		<meta property="og:description" content="Videos y tutoriales sobre AWS, Cloud Computing y arquitecturas en la nube." />
+		<meta property="og:image" content="https://hmartinez.info/images/perfil.jpg" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://hmartinez.info/videos/" />
+		<meta property="twitter:title" content="Videos - Hector Martinez" />
+		<meta property="twitter:description" content="Videos y tutoriales sobre AWS, Cloud Computing y arquitecturas en la nube." />
+
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://hmartinez.info/videos/" />
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="/assets/css/minimalista.css" />
+		<link rel="stylesheet" href="/assets/css/videos.css" />
+
+		<!-- Lucide Icons -->
+		<script src="https://unpkg.com/lucide@latest"></script>
+	</head>
+	<body>
+
+		<!-- Header -->
+		<header class="header-minimal">
+			<div class="container">
+				<div class="header-content">
+					<div class="logo">
+						<a href="/">Hector Mtz</a>
+					</div>
+
+					<!-- Navegación Desktop -->
+					<nav class="nav-desktop">
+						<a href="/#home" data-i18n="nav.home">Inicio</a>
+						<a href="/#about" data-i18n="nav.about">Sobre Mí</a>
+						<a href="/#experience" data-i18n="nav.experience">Experiencia</a>
+						<a href="/#talks" data-i18n="nav.talks">Talks</a>
+						<a href="/videos/" class="active" data-i18n="nav.videos">Videos</a>
+						<a href="/servicios/" class="nav-services" data-i18n="nav.services">Servicios</a>
+						<a href="/#contact" data-i18n="nav.contact">Contacto</a>
+					</nav>
+
+					<!-- Language Toggle -->
+					<button class="lang-toggle" id="langToggle" aria-label="Change language">
+						<span class="lang-es">ES</span>
+						<span class="lang-en">EN</span>
+					</button>
+
+					<!-- Theme Toggle -->
+					<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+						<i data-lucide="sun" class="icon-sun"></i>
+						<i data-lucide="moon" class="icon-moon"></i>
+					</button>
+
+					<!-- Menu Hamburger Móvil -->
+					<button class="menu-toggle" id="menuToggle">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
+
+			<!-- Navegación Móvil -->
+			<nav class="nav-mobile" id="navMobile">
+				<a href="/#home" onclick="closeMenu()" data-i18n="nav.home">Inicio</a>
+				<a href="/#about" onclick="closeMenu()" data-i18n="nav.about">Sobre Mí</a>
+				<a href="/#experience" onclick="closeMenu()" data-i18n="nav.experience">Experiencia</a>
+				<a href="/#talks" onclick="closeMenu()" data-i18n="nav.talks">Talks</a>
+				<a href="/videos/" class="active" onclick="closeMenu()" data-i18n="nav.videos">Videos</a>
+				<a href="/servicios/" class="nav-services" onclick="closeMenu()" data-i18n="nav.services">Servicios</a>
+				<a href="/#contact" onclick="closeMenu()" data-i18n="nav.contact">Contacto</a>
+			</nav>
+		</header>
+
+		<!-- Main Content -->
+		<main class="main-content">
+
+			<!-- Videos Hero -->
+			<section class="videos-hero">
+				<div class="container">
+					<div class="videos-header">
+						<h1 data-i18n="videos.title">Videos</h1>
+						<p data-i18n="videos.subtitle">Tutoriales, conferencias y contenido sobre AWS y Cloud Computing</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Videos Grid -->
+			<section class="videos-section">
+				<div class="container">
+					<div class="videos-grid">
+
+						<!-- Video 1 -->
+						<article class="video-card">
+							<div class="video-thumbnail" data-video-id="ys0GQYOaW9Y">
+								<img src="https://img.youtube.com/vi/ys0GQYOaW9Y/maxresdefault.jpg"
+									 alt="Video thumbnail"
+									 loading="lazy"
+									 onerror="this.src='https://img.youtube.com/vi/ys0GQYOaW9Y/hqdefault.jpg'" />
+								<div class="play-button">
+									<i data-lucide="play"></i>
+								</div>
+							</div>
+							<div class="video-info">
+								<div class="video-meta">
+									<span class="video-platform"><i data-lucide="youtube"></i> YouTube</span>
+								</div>
+								<h3 class="video-title">AWS Community Day México 2024</h3>
+								<p class="video-description" data-i18n="videos.video1.desc">Presentación en AWS Community Day México sobre arquitecturas cloud y mejores prácticas.</p>
+								<div class="video-tags">
+									<span>AWS</span>
+									<span>Community Day</span>
+									<span>Cloud</span>
+								</div>
+								<a href="https://www.youtube.com/watch?v=ys0GQYOaW9Y" target="_blank" class="video-link">
+									<span data-i18n="videos.watch">Ver Video</span>
+									<i data-lucide="external-link"></i>
+								</a>
+							</div>
+						</article>
+
+						<!-- Video 2 -->
+						<article class="video-card">
+							<div class="video-thumbnail" data-video-id="KpsIz9tIxZA">
+								<img src="https://img.youtube.com/vi/KpsIz9tIxZA/maxresdefault.jpg"
+									 alt="Video thumbnail"
+									 loading="lazy"
+									 onerror="this.src='https://img.youtube.com/vi/KpsIz9tIxZA/hqdefault.jpg'" />
+								<div class="play-button">
+									<i data-lucide="play"></i>
+								</div>
+							</div>
+							<div class="video-info">
+								<div class="video-meta">
+									<span class="video-platform"><i data-lucide="youtube"></i> YouTube</span>
+								</div>
+								<h3 class="video-title">AWS User Group Monterrey</h3>
+								<p class="video-description" data-i18n="videos.video2.desc">Sesión del AWS User Group Monterrey sobre servicios y soluciones AWS.</p>
+								<div class="video-tags">
+									<span>AWS</span>
+									<span>User Group</span>
+									<span>Monterrey</span>
+								</div>
+								<a href="https://www.youtube.com/watch?v=KpsIz9tIxZA" target="_blank" class="video-link">
+									<span data-i18n="videos.watch">Ver Video</span>
+									<i data-lucide="external-link"></i>
+								</a>
+							</div>
+						</article>
+
+					</div>
+
+					<!-- CTA para más contenido -->
+					<div class="videos-cta">
+						<p data-i18n="videos.more">¿Quieres ver más contenido?</p>
+						<a href="https://www.youtube.com/@yourchannelname" target="_blank" class="btn-outline">
+							<i data-lucide="youtube"></i>
+							<span data-i18n="videos.subscribe">Suscríbete al Canal</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer-minimal">
+			<div class="container">
+				<div class="footer-content">
+					<p><span data-i18n="footer.rights">&copy; 2025 Hector Martinez. Todos los derechos reservados.</span></p>
+					<div class="social-links">
+						<a href="https://www.linkedin.com/in/hdmartinez/" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+						<a href="https://www.instagram.com/hmartinez.info/" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+						<a href="https://builder.aws.com/community/@hectormtz" target="_blank" aria-label="AWS Builder"><i data-lucide="hammer"></i></a>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Scripts -->
+		<script src="/assets/js/minimalista.js"></script>
+		<script>
+			// Inicializar iconos Lucide
+			lucide.createIcons();
+
+			// Video thumbnail click to open YouTube
+			document.querySelectorAll('.video-thumbnail').forEach(thumb => {
+				thumb.addEventListener('click', function() {
+					const videoId = this.dataset.videoId;
+					window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
+				});
+			});
+		</script>
+
+	</body>
+</html>
