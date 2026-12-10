@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-        const cards = document.querySelectorAll('.cert-card, .exp-card');
+        const cards = document.querySelectorAll('.cert-card, .exp-card, .talk-card');
         cards.forEach(card => cardObserver.observe(card));
 
         // Contact methods animation
